@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Recommendation System</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .container {
+            width: 80%;
+            height: 90%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #ff6a00, #ee0979);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            opacity: 0.85;
+            margin-bottom: 30px;
+        }
+
+        form {
+            margin-bottom: 30px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        select option {
+            background: #1c1c1c;
+            color: #fff;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(90deg, #ff512f, #dd2476);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 81, 47, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 81, 47, 0.6);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 15px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        li:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎬 Movie Recommender</h1>
+        <p>Unsupervised Learning Based Recommendation System</p>
+
+        <form method="POST">
+            <select name="movie" required>
+                <option value="">🎥 Select a Movie</option>
+                {% for movie in movies %}
+                    <option value="{{ movie }}" {% if movie == selected_movie %}selected{% endif %}>
+                        {{ movie }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Recommend Movies</button>
+        </form>
+
+        {% if recommendations %}
+            <h2>Recommended For You</h2>
+            <ul>
+                {% for movie in recommendations %}
+                    <li>🎞 {{ movie }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="footer">
+            Powered by Machine Learning • Rohit Kumar and Niraj Kumar
+        </div>
+    </div>
+
+</body>
+</html>

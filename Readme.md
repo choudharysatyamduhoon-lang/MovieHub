@@ -1,0 +1,1 @@
+- This project uses unsupervised learning because it recommends movies by discovering similarity patterns using TF-IDF, cosine similarity, and clustering without any labeled data.

@@ -1,0 +1,8 @@
+Input Movie: 3 Idiots (2009)
+
+Recommended Movies:
+Dil Chahta Hai (2001)
+PK (2014)
+Queen (2013)
+Amar Akbar Anthony (1977)
+Munna Bhai M.B.B.S. (2003)
