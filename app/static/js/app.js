@@ -52,7 +52,9 @@
   };
 
   const icon = {
-    play: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.5-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z"/></svg>`,
+    spark: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l1.9 5.1 5.1 1.9-5.1 1.9L12 16.6l-1.9-5.1L5 9.6l5.1-1.9L12 2.6Z"/><path d="M18.6 15.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4Z" opacity=".65"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>`,
+    thumbDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V4h2.5a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 19.5 14H17Z"/><path d="M17 4.8 12.4 3a2 2 0 0 0-2.6 1.9v5.3H4.9a2 2 0 0 0-2 2.4l1 4.6a2 2 0 0 0 2 1.6h6.9a2 2 0 0 0 1.5-.7L17 14"/></svg>`,
     plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
     check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>`,
     heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>`,
@@ -130,12 +132,12 @@
         <div class="card-hover">
           ${item.reason ? `<div class="reason">${esc(item.reason)}</div>` : ""}
           <div class="card-hover-actions">
-            <button class="mini-round" data-act="play" aria-label="Play">${icon.play}</button>
+            <button class="mini-round" data-act="more" aria-label="More like this" title="More like this">${icon.spark}</button>
+            <button class="mini-round" data-act="less" aria-label="Less like this" title="Less like this">${icon.thumbDown}</button>
             <button class="mini-round ${isLiked ? "on" : ""}" data-act="like" aria-label="Like">
               ${isLiked ? icon.heartFill : icon.heart}
             </button>
-            <button class="mini-round" data-act="add" aria-label="Add to list">${icon.plus}</button>
-            <button class="mini-round" data-act="info" aria-label="Details" style="margin-left:auto">${icon.info}</button>
+            <button class="mini-round" data-act="info" aria-label="Why this pick" style="margin-left:auto">${icon.info}</button>
           </div>
         </div>
       </article>`;
@@ -241,9 +243,13 @@
               <span class="chip">4K ULTRA HD</span>
             </div>
             <p class="hero-desc">${esc(s.description)}</p>
+            <div class="hero-why" title="${esc((s.why || []).join(' · '))}">
+              <span class="hero-why-label">Ranked #${i + 1} by</span>
+              ${(s.why || []).slice(0, 2).map((w) => `<span class="why-chip">${esc(w)}</span>`).join("")}
+            </div>
             <div class="hero-actions">
-              <button class="btn-play" data-hero-play="${esc(s.slug)}">${icon.play}<span>Play</span></button>
-              <button class="btn-round" data-hero-like="${esc(s.slug)}" aria-label="Like">${icon.plus}</button>
+              <button class="btn-play" data-hero-play="${esc(s.slug)}">${icon.spark}<span>Why this pick</span></button>
+              <button class="btn-round" data-hero-like="${esc(s.slug)}" aria-label="Add to My List">${icon.plus}</button>
               <button class="btn-round" data-hero-info="${esc(s.slug)}" aria-label="More info">${icon.info}</button>
             </div>
           </div>
@@ -288,9 +294,7 @@
     $$("[data-hero-play]", hero).forEach((btn) =>
       btn.addEventListener("click", () => {
         const slug = btn.dataset.heroPlay;
-        track(slug, "play", "hero");
-        toast("▶ Playing trailer preview…");
-        openDetail(slug);
+        openDetail(slug, { focusExplain: true });
       })
     );
     $$("[data-hero-like]", hero).forEach((btn) =>
@@ -708,7 +712,7 @@
     toast("Recommender reset to defaults");
   }
 
-  async function runLab() {
+  async function runLab(opts = {}) {
     const lab = state.lab;
     const params = new URLSearchParams();
     if (lab.seed) params.set("seed", lab.seed);
@@ -776,7 +780,7 @@
   /* -------------------------------------------------------------- detail */
   let lastFocused = null;
 
-  async function openDetail(slug) {
+  async function openDetail(slug, opts = {}) {
     if (!slug) return;
     lastFocused = document.activeElement;
     const modal = $("#modal");
@@ -805,6 +809,7 @@
         0.2
       );
       const selfExplain = similar[0]?.explain?.parts;
+      const selfActive = similar[0]?.explain?.active;
 
       modal.innerHTML = `
         <div class="modal-hero ${data.backdrop ? "" : "no-art"}">
@@ -815,9 +820,18 @@
         <div class="modal-body">
           <div>
             <img class="modal-poster" src="${data.poster}" alt="${esc(m.title)} poster">
-            <div style="margin-top:14px;display:flex;gap:8px">
-              <button class="btn-primary" style="height:38px" id="modalPlay">Play</button>
-              <button class="btn-ghost" style="height:38px;flex:1" id="modalLike">${icon.heartFill.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Like</button>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-primary" style="height:38px" id="modalMore">
+                ${icon.spark.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} More like this
+              </button>
+              <button class="btn-ghost" style="height:38px;flex:1" id="modalLess">
+                ${icon.thumbDown.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Less
+              </button>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn-ghost" style="height:36px;flex:1" id="modalSave">
+                ${icon.plus.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Save to My List
+              </button>
             </div>
           </div>
           <div>
@@ -835,15 +849,23 @@
               .map((g) => `<span class="genre-tag">${esc(g)}</span>`)
               .join("")}</div>
 
-            <div class="explain-table">
+            <div class="explain-table" id="modalExplain" tabindex="-1">
               <div style="font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2);margin-bottom:4px">
-                ${selfExplain ? "Why these picks" : "Model signals"}
+                ${selfExplain ? "Why the model surfaced this" : "Model signals"}
               </div>
               ${
                 selfExplain
                   ? explainRows
                       .map((k) => {
                         const v = Number(selfExplain[k] || 0);
+                        const on = selfActive ? selfActive[k] !== false : v > 0;
+                        if (!on) {
+                          return `<div class="explain-row muted">
+                            <span>${labels[k]}</span>
+                            <span class="track"><i style="width:0%"></i></span>
+                            <b>no data yet</b>
+                          </div>`;
+                        }
                         return `<div class="explain-row">
                           <span>${labels[k]}</span>
                           <span class="track"><i style="width:${Math.min(100, (v / maxPart) * 100)}%"></i></span>
@@ -873,22 +895,40 @@
         </div>`;
 
       $("#modalClose").addEventListener("click", closeDetail);
-      $("#modalPlay").addEventListener("click", () => {
-        track(m.slug, "play", "modal");
-        toast("▶ Playback is a demo in this build");
-      });
-      $("#modalLike").addEventListener("click", async () => {
+      $("#modalMore").addEventListener("click", async () => {
         await track(m.slug, "like", "modal");
-        toast(`Liked “${m.title}” — taste vector updated`);
-        $("#modalLike").innerHTML = `${icon.check.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Liked`;
-        $("#modalLike").classList.add("on");
+        toast(`Noted — expect more like “${m.title}”`);
+        $("#modalMore").innerHTML = `${icon.check.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} In your taste`;
+        refreshShelf("for-you");
+      });
+      $("#modalLess").addEventListener("click", async () => {
+        await track(m.slug, "skip", "modal");
+        toast(`Got it — fewer picks like “${m.title}”`);
+        $("#modalLess").innerHTML = `${icon.check.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Noted`;
+        refreshShelf("for-you");
+      });
+      $("#modalSave").addEventListener("click", async () => {
+        await track(m.slug, "add", "modal");
+        toast(`Saved “${m.title}” to My List`);
+        $("#modalSave").innerHTML = `${icon.check.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Saved`;
+        $("#modalSave").classList.add("on");
+        refreshShelf("for-you");
       });
       $$("[data-slug]", modal).forEach((el) =>
         el.addEventListener("click", (e) => {
-          if (e.target.closest("#modalLike") || e.target.closest("#modalPlay")) return;
+          if (e.target.closest("#modalMore") || e.target.closest("#modalLess") || e.target.closest("#modalSave")) return;
           openDetail(el.dataset.slug);
         })
       );
+
+      if (opts.focusExplain) {
+        const explain = $("#modalExplain");
+        if (explain) {
+          explain.scrollIntoView({ block: "center", behavior: "smooth" });
+          explain.classList.add("flash");
+          setTimeout(() => explain.classList.remove("flash"), 1400);
+        }
+      }
     } catch (err) {
       modal.innerHTML = `<div style="padding:60px;text-align:center;color:var(--muted)">Could not load this title.</div>`;
     }
@@ -1028,10 +1068,27 @@
         <div class="modal-body" style="grid-template-columns:1fr;margin-top:-50px">
           <div>
             <h2 class="modal-title">Your taste profile</h2>
-            <p class="modal-desc" style="margin-bottom:16px">
-              Built online from ${p.interactions || 0} interactions. Every like, skip and view nudges
-              these weights — no account, no server-side personal data, the profile lives in a cookie.
+            <p class="modal-desc" style="margin-bottom:14px">
+              This is the model's picture of you — the only thing that drives the recommendations.
+              ${p.confidence >= 100
+                ? "It has enough signal to rank confidently."
+                : `Tell it more: a few <b>More like this</b> / <b>Less like this</b> clicks sharpen it fast.`}
+              Everything lives in a cookie; there is no account and no personal data on the server.
             </p>
+
+            <div class="confidence-block">
+              <div class="confidence-head">
+                <span>How well it knows you</span>
+                <b>${p.confidence || 0}%</b>
+              </div>
+              <div class="confidence-bar"><i style="width:${Math.max(3, p.confidence || 0)}%"></i></div>
+              <div class="confidence-legend">
+                <span><b>${(p.signals || {}).liked || 0}</b> liked</span>
+                <span><b>${(p.signals || {}).disliked || 0}</b> disliked</span>
+                <span><b>${(p.signals || {}).engaged || 0}</b> engaged</span>
+              </div>
+            </div>
+
             <div class="explain-table">
               <div style="font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted-2);margin-bottom:6px">Genre affinity</div>
               ${genreBars || `<div class="explain-row"><span style="grid-column:1/-1;color:var(--muted-2)">Interact with titles to build your profile</span></div>`}
@@ -1128,10 +1185,22 @@
         const slug = card?.dataset.slug || actBtn.dataset.slug;
         const act = actBtn.dataset.act;
         if (!slug) return;
-        if (act === "info") return openDetail(slug);
-        if (act === "play") {
-          track(slug, "play", card?.dataset.surface);
-          toast("▶ Playing trailer preview…");
+        if (act === "info") return openDetail(slug, { focusExplain: true });
+
+        /* Explicit taste feedback: these are the two strongest signals the
+           engine receives, and the only ones a user can give on purpose. */
+        if (act === "more") {
+          await track(slug, "like", card?.dataset.surface || "card");
+          toast(`More like “${findTitle(slug)}” — taste vector updated`);
+          refreshShelf("for-you");
+          if (state.view === "lab") runLab({ silent: true });
+          return;
+        }
+        if (act === "less") {
+          await track(slug, "skip", card?.dataset.surface || "card");
+          toast(`Fewer picks like “${findTitle(slug)}”`);
+          refreshShelf("for-you");
+          if (state.view === "lab") runLab({ silent: true });
           return;
         }
         if (act === "add") {

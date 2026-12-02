@@ -61,6 +61,25 @@ def attach_user_cookie(response, uid: str):
     return response
 
 
+def cluster_label(title) -> str:
+    """Readable name for the k-means cluster a title landed in."""
+    eng = engine()
+    for cluster in eng.cluster_summary():
+        if cluster["id"] == title.cluster:
+            return cluster["label"]
+    return "unclustered"
+
+
+def mood_summary(title) -> str:
+    """The dominant mood dimension, so the hero can justify its pick."""
+    eng = engine()
+    moods = getattr(title, "moods", None) or []
+    if len(moods) < 4:
+        return "balanced"
+    best = max(zip(MOOD_LABELS, moods), key=lambda kv: kv[1])
+    return f"{best[0]} {best[1]:.2f}"
+
+
 def hero_slides() -> list[dict]:
     """The five billboard titles, ordered for a good rhythm of tone."""
     plan = [
@@ -93,13 +112,22 @@ def hero_slides() -> list[dict]:
                 ),
                 "poster": f"/static/posters/{slug}.webp",
                 "match": round(min(99, 74 + title.rating * 3.1)),
+                # Why the model put this first — shown under the hero copy.
+                "why": [
+                    f"cluster {title.cluster if title.cluster is not None else '-'} · "
+                    f"{cluster_label(title)}",
+                    f"Bayesian {round(eng.bayesian_rating(title.rating) * 10, 2)} from a "
+                    f"{round(title.rating, 1)} audience score",
+                    f"mood profile {mood_summary(title)}",
+                    "cosine-similar to the centroid of your taste vector",
+                ],
             }
         )
     return slides
 
 
 def build_shelves(user: UserState, origin: str | None) -> list[dict]:
-    """Compose the home page rows the way a streaming service would."""
+    """Compose the home page rows the way a recommender surfaces them."""
     eng = engine()
     seen = list(user.seen)
 
@@ -136,7 +164,7 @@ def build_shelves(user: UserState, origin: str | None) -> list[dict]:
 
     if user.liked or user.history:
         picks = eng.recommend(user=user, origin=origin, top_n=12, exclude=seen)
-        label = "Because you watched & liked"
+        label = "Because you engaged with"
         if not picks:
             picks = eng.recommend(user=user, origin=origin, top_n=12, exclude=[])
     else:
@@ -224,7 +252,7 @@ def build_shelves(user: UserState, origin: str | None) -> list[dict]:
     shelves.append(
         {
             "id": "series",
-            "title": "Series to binge",
+            "title": "Series to queue",
             "subtitle": "Long-form storytelling",
             "items": [
                 {
@@ -519,13 +547,23 @@ def api_clusters():
     )
 
 
+ALLOWED_ACTIONS = {"view", "hover", "like", "unlike", "add", "skip"}
+
+
 @app.post("/api/interact")
 def api_interact():
-    """Record a click/like and update the online user model."""
+    """Record a taste signal and update the online user model.
+
+    This is the *only* way a profile changes: the UI has no playback, so every
+    write here is either explicit feedback (like / skip / add) or a passive
+    impression (view / hover) used for recency and engagement counts.
+    """
     uid, user = current_user()
     data = request.get_json(silent=True) or {}
     slug = (data.get("slug") or "").strip()
     action = (data.get("action") or "view").strip()
+    if action not in ALLOWED_ACTIONS:
+        return jsonify({"error": f"unknown action '{action}'"}), 400
     if slug not in engine().by_slug:
         return jsonify({"error": "unknown title"}), 400
 
@@ -539,6 +577,7 @@ def api_interact():
             "profile": engine().taste_profile(user),
             "history": user.history[-12:],
             "liked": user.liked,
+            "disliked": user.disliked[-12:],
         }
     )
     return attach_user_cookie(resp, uid)

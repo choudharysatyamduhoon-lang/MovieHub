@@ -1,8 +1,12 @@
 # 🎬 MovieHub
 
-A Netflix-style streaming dashboard with a real machine-learning recommender behind every row.
-Built with **Flask + scikit-learn** on the backend and **vanilla JS + hand-written CSS** on the
-frontend (no bundler, no framework, no build step).
+A movie **recommender** wearing a streaming service's clothes.
+
+MovieHub is not a player — it never pretends to stream anything. It is a working recommendation
+engine with a Netflix-style catalogue UI, where every row, every badge and every hover action is
+produced by the model and every primary button is a *taste signal*: **More like this**, **Less like
+this**, **Save**, and **Why this pick**. Built with **Flask + scikit-learn** on the backend and
+**vanilla JS + hand-written CSS** on the frontend (no bundler, no framework, no build step).
 
 ![MovieHub](docs/screenshot-home.jpg)
 
@@ -32,12 +36,26 @@ Then open <http://localhost:5000>.
 | **Movies / Series / Kids** | Filterable full-library grids (genre, era, sort) with counts |
 | **ML Lab** | Drive the recommender by hand — seed title, genre, era, filming location, the four mood sliders, and the eight signal weights. Every input re-ranks 138 candidates live and shows the explanation bars per result |
 | **Search** | Debounced `/api/search` overlay, `⌘K` / `/` to open, `↑ ↓ Enter Esc` to navigate |
-| **Detail modal** | Backdrop key art, synopsis, genre chips, a per-pick "why these picks" breakdown, and *More like this* |
+| **Detail modal** | Backdrop key art, synopsis, genre chips, a per-signal "why the model surfaced this" breakdown, taste-feedback buttons, and *More like this* |
 | **Taste profile** | Genre-affinity and mood bars learned from every like / skip / view |
 | **Cluster report** | The four k-means clusters with size, average rating, average year and mood signature |
 
-Interactions (view, hover, like, unlike, add, play, skip) post to `/api/interact` and move the
-affinity weights immediately, so "My List" and *For You* re-rank as you browse.
+**There is no player.** The app never fakes playback — the primary actions are taste signals:
+
+| Action in the UI | Signal sent | Effect |
+| --- | --- | --- |
+| **More like this** (spark, on every card + modal) | `like` | +1.0 to genre/mood weights, adds to `liked` |
+| **Less like this** (thumb-down) | `skip` | −0.55, adds to `disliked` |
+| **Like** (heart) | `like` / `unlike` | explicit preference toggle |
+| **Save to My List** | `add` | +0.6, enters the taste history |
+| **Why this pick** (hero + card info) | `view` | opens the explanation, no weight change |
+
+Passive signals (`view`, `hover`) only adjust recency and engagement counts. Everything posts to
+`/api/interact` and re-ranks *My List* and *For You* immediately.
+
+The profile panel reports **how well the model knows you** — a confidence meter that saturates at
+~20 meaningful signals — and the detail modal greys out any ranking input it has no data for
+("no data yet") instead of implying a zero score.
 
 ### The ML Lab
 
@@ -152,6 +170,9 @@ the source images in `image-search/`.
 
 ## Notes
 
+* **MovieHub recommends; it does not play.** There is no video, no stream, no trailer stub — the
+  whole surface exists to gather signals and explain rankings. That is why the hero button reads
+  *Why this pick* and not *Play*.
 * `data/raw/movies.csv` is the original 100-row Indian-cinema dataset used by the first CLI
   version of this project. The web app serves the larger `app/data/catalog.json` instead.
 * The UI ships self-hosted fonts and no external requests; it renders identically offline.

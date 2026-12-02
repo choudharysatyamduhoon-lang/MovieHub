@@ -466,6 +466,7 @@ class UserState:
 
     interactions: list[dict[str, Any]] = field(default_factory=list)
     liked: list[str] = field(default_factory=list)
+    disliked: list[str] = field(default_factory=list)
     history: list[str] = field(default_factory=list)
     mood_weights: dict[str, float] = field(default_factory=dict)
     genres: dict[str, float] = field(default_factory=dict)
@@ -475,6 +476,7 @@ class UserState:
         return {
             "interactions": self.interactions[-200:],
             "liked": self.liked[-200:],
+            "disliked": self.disliked[-200:],
             "history": self.history[-200:],
             "mood_weights": self.mood_weights,
             "genres": self.genres,
@@ -486,6 +488,7 @@ class UserState:
         return cls(
             interactions=list(data.get("interactions") or []),
             liked=list(data.get("liked") or []),
+            disliked=list(data.get("disliked") or []),
             history=list(data.get("history") or []),
             mood_weights=dict(data.get("mood_weights") or {}),
             genres=dict(data.get("genres") or {}),
@@ -986,6 +989,16 @@ class MovieHubEngine:
             "filmed_near_you": round(weights["locale"] * locale, 4),
             "fresh_pick": round(weights["novelty"] * novelty, 4),
         }
+        # Which inputs actually carried signal. A 0 here usually means "no data
+        # yet", not "bad match", so the UI greys it out instead of shaming it.
+        active = {
+            "story": content > 0.02,
+            "taste_cluster": cluster > 0.02,
+            "mood_match": mood > 0.02,
+            "critic_rating": True,
+            "filmed_near_you": locale > 0.02,
+            "fresh_pick": novelty > 0.02,
+        }
         top = sorted(parts.items(), key=lambda kv: -kv[1])[:3]
         reason_bits = []
         labels = {
@@ -1001,6 +1014,7 @@ class MovieHubEngine:
                 reason_bits.append(labels[key])
         return {
             "parts": parts,
+            "active": active,
             "reason": " · ".join(reason_bits[:2]) or "a strong all-round pick",
         }
 
@@ -1036,14 +1050,16 @@ class MovieHubEngine:
         title = self.by_slug.get(slug)
         if title is None:
             return user
+        # Explicit taste feedback (like / skip) outweighs passive signals
+        # (view / hover), and "add" sits in between. There is no playback in
+        # this app, so there is deliberately no "play" signal.
         strength = {
             "view": 0.25,
             "hover": 0.10,
             "like": 1.0,
             "unlike": -1.0,
             "add": 0.6,
-            "play": 0.4,
-            "skip": -0.35,
+            "skip": -0.55,
         }.get(action, 0.2)
         lr = 0.30
         for g in title.genres:
@@ -1062,13 +1078,21 @@ class MovieHubEngine:
         if metadata:
             event["meta"] = metadata
         user.interactions.append(event)
-        if action in ("view", "play", "add", "like"):
+        if action in ("view", "add", "like"):
             if slug not in user.history:
                 user.history.append(slug)
         if action == "like" and slug not in user.liked:
             user.liked.append(slug)
+            if slug in user.disliked:
+                user.disliked.remove(slug)
         if action == "unlike" and slug in user.liked:
             user.liked.remove(slug)
+        if action == "skip" and slug not in user.disliked:
+            user.disliked.append(slug)
+            if slug in user.liked:
+                user.liked.remove(slug)
+        if action in ("like", "add") and slug in user.disliked:
+            user.disliked.remove(slug)
         return user
 
     def taste_profile(self, user: UserState) -> list[dict[str, Any]]:
@@ -1089,6 +1113,15 @@ class MovieHubEngine:
             ],
             "interactions": len(user.interactions),
             "liked": len(user.liked),
+            "disliked": len(user.disliked),
+            # How well the model knows this person: saturates at ~20 meaningful
+            # signals, which is roughly where the taste vector stops drifting.
+            "confidence": min(100, round(100 * (len(user.liked) + len(user.disliked) + 0.35 * len(user.history)) / 20)),
+            "signals": {
+                "liked": len(user.liked),
+                "disliked": len(user.disliked),
+                "engaged": len(user.history),
+            },
         }
 
     # ------------------------------------------------------------- persistence
