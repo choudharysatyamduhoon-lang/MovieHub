@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environments
+.venv/
+.venv-linux/
+venv/
+env/
+ENV/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Per-user recommendation state (regenerated at runtime)
+models/users/
+
+# Source image harvest (large, only needed to rebuild assets)
+image-search/
+
+# Local scratch
+*.log
+tmp/

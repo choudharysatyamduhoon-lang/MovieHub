@@ -1,701 +1,373 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie Recommendation System</title>
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
-            color: #fff;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 760px;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 28px 24px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
-            text-align: center;
-            animation: fadeIn 0.6s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h1 {
-            font-size: 2.3rem;
-            margin-bottom: 6px;
-            background: linear-gradient(90deg, #ff6a00, #ee0979);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            opacity: 0.85;
-            margin-bottom: 24px;
-            font-size: 0.95rem;
-        }
-
-        form {
-            margin-bottom: 26px;
-        }
-
-        .search-wrapper {
-            position: relative;
-            width: 100%;
-        }
-
-        .search-input-box {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 14px;
-            font-size: 16px;
-            opacity: 0.75;
-            pointer-events: none;
-        }
-
-        #movie-search {
-            width: 100%;
-            padding: 14px 42px 14px 42px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            outline: none;
-            font-size: 16px;
-            background: rgba(255, 255, 255, 0.14);
-            color: #fff;
-            transition: border-color 0.2s ease, background 0.2s ease;
-        }
-
-        #movie-search::placeholder {
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        #movie-search:focus {
-            border-color: #ff6a00;
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .clear-btn {
-            position: absolute;
-            right: 10px;
-            background: transparent;
-            border: none;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 20px;
-            line-height: 1;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-            padding: 0;
-            box-shadow: none;
-        }
-
-        .clear-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            color: #fff;
-        }
-
-        .clear-btn.visible {
-            display: flex;
-        }
-
-        .suggestions-list {
-            position: absolute;
-            top: calc(100% + 6px);
-            left: 0;
-            right: 0;
-            max-height: 280px;
-            overflow-y: auto;
-            background: #172a34;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 12px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-            z-index: 100;
-            text-align: left;
-            display: none;
-        }
-
-        .suggestions-list.open {
-            display: block;
-        }
-
-        .suggestion-item {
-            padding: 11px 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            font-size: 14px;
-            transition: background 0.15s ease;
-        }
-
-        .suggestion-item:last-child {
-            border-bottom: none;
-        }
-
-        .suggestion-item:hover,
-        .suggestion-item.active {
-            background: rgba(255, 106, 0, 0.25);
-        }
-
-        .suggestion-title mark {
-            background: rgba(255, 106, 0, 0.45);
-            color: #fff;
-            border-radius: 3px;
-            padding: 0 2px;
-        }
-
-        .suggestion-meta {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        .suggestion-genre {
-            font-size: 12px;
-            opacity: 0.7;
-            white-space: nowrap;
-        }
-
-        .badge {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .badge-local {
-            background: rgba(46, 204, 113, 0.2);
-            color: #9ff3c0;
-            border: 1px solid rgba(46, 204, 113, 0.4);
-        }
-
-        .badge-online {
-            background: rgba(255, 106, 0, 0.22);
-            color: #ffd0b0;
-            border: 1px solid rgba(255, 106, 0, 0.5);
-        }
-
-        .suggestion-empty {
-            padding: 12px 14px;
-            font-size: 14px;
-            opacity: 0.75;
-            text-align: center;
-        }
-
-        .submit-btn {
-            margin-top: 18px;
-            padding: 13px 38px;
-            font-size: 16px;
-            font-weight: 600;
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
-            color: #fff;
-            background: linear-gradient(90deg, #ff512f, #dd2476);
-            transition: all 0.25s ease;
-            box-shadow: 0 10px 25px rgba(255, 81, 47, 0.4);
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 32px rgba(255, 81, 47, 0.6);
-        }
-
-        .error-msg {
-            background: rgba(238, 9, 121, 0.2);
-            border: 1px solid rgba(238, 9, 121, 0.55);
-            color: #ffd7e6;
-            padding: 12px 16px;
-            border-radius: 10px;
-            margin-bottom: 18px;
-            font-size: 14px;
-        }
-
-        .online-card {
-            display: flex;
-            gap: 18px;
-            align-items: flex-start;
-            text-align: left;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 22px;
-        }
-
-        .online-poster {
-            width: 96px;
-            height: 142px;
-            object-fit: cover;
-            border-radius: 10px;
-            flex-shrink: 0;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        .online-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .online-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 8px;
-        }
-
-        .online-header h2 {
-            margin: 0;
-            font-size: 1.25rem;
-        }
-
-        .genre-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-
-        .genre-pill {
-            font-size: 12px;
-            padding: 2px 10px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-        }
-
-        .online-cast {
-            font-size: 12px;
-            opacity: 0.78;
-            margin-bottom: 6px;
-        }
-
-        .online-overview {
-            font-size: 13px;
-            line-height: 1.5;
-            opacity: 0.9;
-        }
-
-        .selected-caption {
-            font-size: 14px;
-            opacity: 0.85;
-            margin-bottom: 6px;
-        }
-
-        .section-heading {
-            margin-top: 18px;
-            margin-bottom: 10px;
-            font-weight: 600;
-            font-size: 1.2rem;
-        }
-
-        .rec-list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-            margin-top: 12px;
-        }
-
-        .rec-list li a {
-            display: block;
-            text-decoration: none;
-            color: #fff;
-            background: rgba(255, 255, 255, 0.12);
-            padding: 14px;
-            border-radius: 12px;
-            transition: all 0.25s ease;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .rec-list li a:hover {
-            transform: scale(1.03);
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .footer {
-            margin-top: 24px;
-            font-size: 13px;
-            opacity: 0.6;
-        }
-
-        @media (max-width: 560px) {
-            .online-card {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
-            .online-header, .genre-pills {
-                justify-content: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08070c">
+  <title>MovieHub — Find your next obsession</title>
+  <meta name="description" content="A cinematic movie discovery app powered by an offline ML recommender: TF-IDF taste matching, k-means clusters, mood vectors and location-aware ranking.">
+  <link rel="preload" href="/static/fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/static/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/static/css/moviehub.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c3aed'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
-    <div class="container">
-        <h1>🎬 Movie Recommender</h1>
-        <p class="subtitle">Search Any Movie — Local Dataset &amp; Online Catalog</p>
+<!-- ===================================================================== -->
+<!-- Ambient backdrop: blurred wall of the poster library                     -->
+<!-- ===================================================================== -->
+<div class="ambient" aria-hidden="true">
+  <div class="poster-wall" id="posterWall"></div>
+  <div class="noise"></div>
+  <div class="fade"></div>
+</div>
 
-        <form id="recommend-form" method="POST" action="/">
-            <input type="hidden" id="movie-source" name="source" value="">
-            <input type="hidden" id="movie-imdb-id" name="imdb_id" value="">
-            <input type="hidden" id="movie-tmdb-id" name="tmdb_id" value="">
+<div class="app-frame">
 
-            <div class="search-wrapper">
-                <div class="search-input-box">
-                    <span class="search-icon">🔍</span>
-                    <input
-                        type="text"
-                        id="movie-search"
-                        name="movie"
-                        value="{{ search_query or '' }}"
-                        placeholder="Search any movie (e.g. Inception, Interstellar, 3 Idiots)..."
-                        autocomplete="off"
-                        aria-autocomplete="list"
-                        aria-controls="suggestions-list"
-                        required
-                    >
-                    <button
-                        type="button"
-                        id="clear-search"
-                        class="clear-btn {% if search_query %}visible{% endif %}"
-                        aria-label="Clear search"
-                    >&times;</button>
-                </div>
-                <div id="suggestions-list" class="suggestions-list" role="listbox"></div>
-            </div>
+  <!-- =================================================================== -->
+  <!-- Top bar                                                             -->
+  <!-- =================================================================== -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" data-view="home">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">Movie<em>Hub</em></span>
+    </a>
 
-            <button type="submit" class="submit-btn">Recommend Movies</button>
-        </form>
+    <nav class="nav-links" aria-label="Primary">
+      <button class="nav-link active" data-view="home">Dashboard</button>
+      <button class="nav-link" data-view="movies">Movies</button>
+      <button class="nav-link" data-view="series">Series</button>
+      <button class="nav-link" data-view="kids">Kids</button>
+      <button class="nav-link" data-view="lab">ML Lab</button>
+    </nav>
 
-        {% if error_message %}
-            <div class="error-msg">{{ error_message }}</div>
-        {% endif %}
-
-        {% if online_movie %}
-            <div class="online-card">
-                {% if online_movie.poster %}
-                    <img
-                        src="{{ online_movie.poster }}"
-                        alt="{{ online_movie.title }}"
-                        class="online-poster"
-                        onerror="this.style.display='none'"
-                    >
-                {% endif %}
-                <div class="online-info">
-                    <div class="online-header">
-                        <h2>{{ online_movie.title }}</h2>
-                        <span class="badge badge-online">🌐 {{ online_movie.source_label }}</span>
-                    </div>
-                    {% if online_movie.genres %}
-                        <div class="genre-pills">
-                            {% for g in online_movie.genres %}
-                                <span class="genre-pill">{{ g }}</span>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                    {% if online_movie.cast %}
-                        <p class="online-cast"><strong>Cast:</strong> {{ online_movie.cast }}</p>
-                    {% endif %}
-                    {% if online_movie.overview %}
-                        <p class="online-overview">{{ online_movie.overview }}</p>
-                    {% endif %}
-                </div>
-            </div>
-        {% endif %}
-
-        {% if recommendations %}
-            {% if not online_movie and selected_movie %}
-                <p class="selected-caption">Showing top matches for <strong>{{ selected_movie }}</strong></p>
-            {% endif %}
-            <h2 class="section-heading">
-                {% if online_movie %}Similar Movies From Dataset{% else %}Recommended For You{% endif %}
-            </h2>
-            <ul class="rec-list">
-                {% for movie in recommendations %}
-                    <li><a href="/?movie={{ movie | urlencode }}">🎞 {{ movie }}</a></li>
-                {% endfor %}
-            </ul>
-        {% elif online_movie %}
-            <p class="selected-caption">No matching genres found in the local dataset for this movie.</p>
-        {% endif %}
-
-        {% if online_recommendations %}
-            <h2 class="section-heading">More Similar Movies Online</h2>
-            <ul class="rec-list">
-                {% for movie in online_recommendations %}
-                    <li><a href="/?movie={{ movie | urlencode }}&amp;source=online">🌐 {{ movie }}</a></li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-
-        <div class="footer">
-            Powered by Machine Learning • Satyam Kumar and Shivam goyal
-        </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="searchToggle" aria-label="Search movies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="profileBtn" aria-label="Your taste profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17h18M6 17V9m4 8V5m4 12v-6m4 6V7"/>
+        </svg>
+      </button>
+      <div class="avatar" title="Local anonymous profile">
+        <img id="avatarImg" alt="Your profile" src="/static/img/avatar.jpg">
+      </div>
     </div>
+  </header>
 
-    <script>
-        (function () {
-            const form = document.getElementById("recommend-form");
-            const input = document.getElementById("movie-search");
-            const sourceInput = document.getElementById("movie-source");
-            const imdbInput = document.getElementById("movie-imdb-id");
-            const tmdbInput = document.getElementById("movie-tmdb-id");
-            const clearBtn = document.getElementById("clear-search");
-            const listEl = document.getElementById("suggestions-list");
+  <!-- =================================================================== -->
+  <!-- HOME                                                                -->
+  <!-- =================================================================== -->
+  <main class="view active" id="view-home">
 
-            let items = [];
-            let activeIndex = -1;
-            let debounceTimer = null;
-            let currentController = null;
+    <!-- Hero billboard ------------------------------------------------- -->
+    <section class="hero" id="hero" aria-label="Featured title"></section>
 
-            function updateClearButton() {
-                if (input.value.length > 0) {
-                    clearBtn.classList.add("visible");
-                } else {
-                    clearBtn.classList.remove("visible");
-                }
-            }
+    <!-- My List raised shelf ------------------------------------------- -->
+    <section class="my-list reveal" id="myListSection">
+      <div class="shelf-head">
+        <h2 class="shelf-title">My List</h2>
+        <span class="shelf-sub" id="myListSub">Picked by the recommender</span>
+        <div class="shelf-tools">
+          <button class="see-all" data-view="movies">See all</button>
+        </div>
+      </div>
+      <div class="rail" data-rail>
+        <button class="rail-arrow prev" aria-label="Scroll left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="rail-track" id="myListTrack"></div>
+        <button class="rail-arrow next" aria-label="Scroll right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
 
-            function resetHiddenSelection() {
-                sourceInput.value = "";
-                imdbInput.value = "";
-                tmdbInput.value = "";
-            }
+    <!-- Genre explorer -------------------------------------------------- -->
+    <section class="section" style="padding-top:26px">
+      <div class="chip-rail" id="genreRail" aria-label="Browse by genre"></div>
+    </section>
 
-            function closeList() {
-                listEl.classList.remove("open");
-                activeIndex = -1;
-            }
+    <!-- Dynamic shelves ------------------------------------------------ -->
+    <section class="section reveal" id="shelvesSection">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Curated by the model</div>
+          <h2 class="section-title">Rows from your <em>taste graph</em></h2>
+          <p class="section-desc">
+            Every row below is generated live from the recommender: content similarity, learned
+            k-means clusters, mood vectors and Bayesian ratings. Hover a poster to see why it was
+            picked.
+          </p>
+        </div>
+      </div>
+      <div id="shelfStack"></div>
+    </section>
 
-            function highlightMatch(title, query) {
-                const span = document.createElement("span");
-                span.className = "suggestion-title";
+    <!-- Local feature banner -------------------------------------------- -->
+    <section class="section reveal" id="localBannerSection" hidden>
+      <div class="local-banner" id="localBanner"></div>
+    </section>
 
-                const q = query.trim();
-                if (!q) {
-                    span.textContent = title;
-                    return span;
-                }
+    <!-- Insight strip -------------------------------------------------- -->
+    <section class="section reveal" id="insightSection">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Model report</div>
+          <h2 class="section-title">Inside the <em>machine</em></h2>
+        </div>
+        <div class="shelf-tools">
+          <button class="see-all" data-view="lab">Open ML Lab →</button>
+        </div>
+      </div>
+      <div class="cluster-grid" id="clusterPreview"></div>
+    </section>
 
-                const idx = title.toLowerCase().indexOf(q.toLowerCase());
-                if (idx === -1) {
-                    span.textContent = title;
-                    return span;
-                }
+  </main>
 
-                if (idx > 0) {
-                    span.appendChild(document.createTextNode(title.slice(0, idx)));
-                }
-                const mark = document.createElement("mark");
-                mark.textContent = title.slice(idx, idx + q.length);
-                span.appendChild(mark);
-                if (idx + q.length < title.length) {
-                    span.appendChild(document.createTextNode(title.slice(idx + q.length)));
-                }
-                return span;
-            }
+  <!-- =================================================================== -->
+  <!-- MOVIES / SERIES / KIDS (catalog views)                              -->
+  <!-- =================================================================== -->
+  <main class="view" id="view-movies">
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Full library</div>
+          <h2 class="section-title" id="catalogTitle">All <em>movies</em></h2>
+          <p class="section-desc" id="catalogDesc">
+            The complete MovieHub catalogue, ranked by Bayesian audience score. Use the filters to
+            narrow by genre, era or mood.
+          </p>
+        </div>
+      </div>
 
-            function selectSuggestion(movie) {
-                input.value = movie.title;
-                sourceInput.value = movie.source || "";
-                imdbInput.value = movie.imdb_id || "";
-                tmdbInput.value = movie.tmdb_id ? String(movie.tmdb_id) : "";
-                updateClearButton();
-                closeList();
-                form.submit();
-            }
+      <div class="results-head" id="catalogFilters">
+        <select class="select" id="catalogGenre" style="max-width:180px">
+          <option value="">All genres</option>
+        </select>
+        <select class="select" id="catalogEra" style="max-width:180px">
+          <option value="">Any era</option>
+          <option value="new">2015 → now</option>
+          <option value="2020s">2020s</option>
+          <option value="2010s">2010s</option>
+          <option value="2000s">2000s</option>
+          <option value="1990s">1990s</option>
+          <option value="classic">Before 2000</option>
+        </select>
+        <select class="select" id="catalogSort" style="max-width:200px">
+          <option value="rating">Highest rated</option>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az">A → Z</option>
+        </select>
+        <span class="stat-pill" id="catalogCount"><b>0</b> titles</span>
+      </div>
 
-            function renderMessage(text) {
-                listEl.innerHTML = "";
-                const msg = document.createElement("div");
-                msg.className = "suggestion-empty";
-                msg.textContent = text;
-                listEl.appendChild(msg);
-                listEl.classList.add("open");
-            }
+      <div class="results-grid" id="catalogGrid" style="grid-template-columns:repeat(auto-fill,minmax(168px,1fr))"></div>
+    </section>
+  </main>
 
-            function renderSuggestions(results, query) {
-                items = results;
-                activeIndex = -1;
-                listEl.innerHTML = "";
+  <main class="view" id="view-series">
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Long form</div>
+          <h2 class="section-title">Series to <em>binge</em></h2>
+          <p class="section-desc">
+            Episodic storytelling, from limited series to decade-spanning sagas. Same ML ranking, same
+            explanations.
+          </p>
+        </div>
+      </div>
+      <div class="results-grid" id="seriesGrid" style="grid-template-columns:repeat(auto-fill,minmax(168px,1fr))"></div>
+    </section>
+  </main>
 
-                if (!results.length) {
-                    renderMessage("Press Recommend to search online for this movie");
-                    return;
-                }
+  <main class="view" id="view-kids">
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Family friendly</div>
+          <h2 class="section-title">Kids &amp; <em>family</em></h2>
+          <p class="section-desc">
+            Animation, adventure and family films pulled from the catalogue with the fun-weighted mood
+            vector turned up.
+          </p>
+        </div>
+      </div>
+      <div class="results-grid" id="kidsGrid" style="grid-template-columns:repeat(auto-fill,minmax(168px,1fr))"></div>
+    </section>
+  </main>
 
-                results.forEach((movie, index) => {
-                    const row = document.createElement("div");
-                    row.className = "suggestion-item";
-                    row.setAttribute("role", "option");
-                    row.dataset.index = String(index);
+  <!-- =================================================================== -->
+  <!-- ML LAB                                                              -->
+  <!-- =================================================================== -->
+  <main class="view" id="view-lab">
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Interactive recommender</div>
+          <h2 class="section-title">The <em>ML Lab</em></h2>
+          <p class="section-desc">
+            Drive the engine by hand. Pick a seed title, set how much each signal matters, dial in a
+            mood vector and add a location — the ranking updates instantly.
+          </p>
+        </div>
+      </div>
 
-                    row.appendChild(highlightMatch(movie.title, query));
+      <div class="ml-grid">
+        <!-- Controls -->
+        <aside class="panel">
+          <div class="panel-head">
+            <span class="dot-live"></span>
+            <h3>Signals</h3>
+          </div>
+          <div class="panel-body">
+            <div class="field">
+              <label>Seed title <span class="val" id="seedVal">none</span></label>
+              <select class="select" id="seedSelect">
+                <option value="">— no seed, pure discovery —</option>
+              </select>
+            </div>
 
-                    const meta = document.createElement("div");
-                    meta.className = "suggestion-meta";
+            <div class="field">
+              <label>Primary genre</label>
+              <select class="select" id="genreSelect">
+                <option value="">Any genre</option>
+              </select>
+            </div>
 
-                    const genre = document.createElement("span");
-                    genre.className = "suggestion-genre";
-                    genre.textContent = movie.source === "online"
-                        ? (movie.cast || movie.genres || "")
-                        : (movie.genres || "").split(/\s+/).filter(Boolean).join(" • ");
-                    if (genre.textContent.length > 26) {
-                        genre.textContent = genre.textContent.slice(0, 24) + "...";
-                    }
-                    meta.appendChild(genre);
+            <div class="field">
+              <label>Era</label>
+              <select class="select" id="eraSelect">
+                <option value="">Any era</option>
+                <option value="new">2015 → now</option>
+                <option value="2020s">2020s</option>
+                <option value="2010s">2010s</option>
+                <option value="2000s">2000s</option>
+                <option value="1990s">1990s</option>
+                <option value="classic">Before 2000</option>
+              </select>
+            </div>
 
-                    const badge = document.createElement("span");
-                    badge.className = movie.source === "online" ? "badge badge-online" : "badge badge-local";
-                    badge.textContent = movie.source === "online" ? "🌐 Online" : "Dataset";
-                    meta.appendChild(badge);
+            <div class="field">
+              <label>Filmed near <span class="val" id="originVal">off</span></label>
+              <input class="text-input" id="originInput" type="text" placeholder="e.g. Samalkha, Haryana" autocomplete="off">
+            </div>
 
-                    row.appendChild(meta);
+            <div class="field">
+              <label>Mood vector</label>
+              <div id="moodSliders"></div>
+            </div>
 
-                    row.addEventListener("mousedown", function (e) {
-                        e.preventDefault();
-                        selectSuggestion(movie);
-                    });
+            <div class="field">
+              <label>Signal weights</label>
+              <div id="weightSliders"></div>
+            </div>
 
-                    listEl.appendChild(row);
-                });
+            <div class="field">
+              <label>Personalisation</label>
+              <div class="seg" id="personaliseSeg">
+                <button class="active" data-personalised="0">Off</button>
+                <button data-personalised="1">My taste</button>
+              </div>
+            </div>
 
-                listEl.classList.add("open");
-            }
+            <div class="field">
+              <button class="btn-primary" id="runRecs">Run recommender</button>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-ghost" id="resetRecs" style="flex:1">Reset</button>
+              <button class="btn-ghost" id="savePreset" style="flex:1">Save preset</button>
+            </div>
+          </div>
+        </aside>
 
-            function setActive(newIndex) {
-                const optionEls = listEl.querySelectorAll(".suggestion-item");
-                if (!optionEls.length) return;
+        <!-- Results -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Ranked output</h3>
+            <div style="margin-left:auto;display:flex;gap:8px" id="statsRow">
+              <span class="stat-pill"><b id="statCandidates">0</b> candidates</span>
+              <span class="stat-pill accent"><b id="statReturned">0</b> shown</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="results-head" id="activeFilters"></div>
+            <div class="results-grid" id="labGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                if (activeIndex >= 0 && optionEls[activeIndex]) {
-                    optionEls[activeIndex].classList.remove("active");
-                }
+    <section class="section reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Unsupervised learning</div>
+          <h2 class="section-title">Learned <em>clusters</em></h2>
+          <p class="section-desc" id="clusterStatsDesc">
+            k-means over the TF-IDF space, k selected by silhouette score.
+          </p>
+        </div>
+      </div>
+      <div class="cluster-grid" id="clusterGrid"></div>
+    </section>
+  </main>
 
-                if (newIndex < 0) {
-                    activeIndex = optionEls.length - 1;
-                } else if (newIndex >= optionEls.length) {
-                    activeIndex = 0;
-                } else {
-                    activeIndex = newIndex;
-                }
+  <!-- =================================================================== -->
+  <!-- Footer                                                              -->
+  <!-- =================================================================== -->
+  <footer class="footer">
+    <div class="brand" style="margin:0">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">Movie<em>Hub</em></span>
+    </div>
+    <div class="footer-note">
+      <b>{{ stats.titles }} titles</b> · <b>{{ stats.clusters }} learned clusters</b> ·
+      <b>{{ stats.vocab_size }}</b> TF-IDF features · silhouette <b>{{ stats.silhouette }}</b><br>
+      Offline ML recommender — TF-IDF + cosine similarity + k-means + mood vectors + location affinity.
+    </div>
+    <div class="footer-stack">
+      <span class="stack-pill">scikit-learn</span>
+      <span class="stack-pill">TF-IDF</span>
+      <span class="stack-pill">k-means</span>
+      <span class="stack-pill">SVD</span>
+      <span class="stack-pill">MMR</span>
+      <span class="stack-pill">Flask</span>
+    </div>
+  </footer>
+</div>
 
-                optionEls[activeIndex].classList.add("active");
-                optionEls[activeIndex].scrollIntoView({ block: "nearest" });
-            }
+<!-- Search overlay ------------------------------------------------------- -->
+<div class="search-scrim" id="searchScrim"></div>
+<div class="search-panel" id="searchPanel" role="dialog" aria-label="Search">
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/>
+    </svg>
+    <input id="searchInput" type="text" placeholder="Search titles, genres, years…" autocomplete="off" spellcheck="false">
+    <span class="search-kbd">ESC</span>
+  </div>
+  <div class="search-results" id="searchResults" hidden></div>
+</div>
 
-            async function fetchSuggestions(query) {
-                if (currentController) {
-                    currentController.abort();
-                }
-                currentController = new AbortController();
+<!-- Detail modal --------------------------------------------------------- -->
+<div class="modal-scrim" id="modalScrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Title details"></div>
 
-                if (query.trim().length >= 2) {
-                    renderMessage("Searching dataset & online...");
-                }
+<div class="toasts" id="toasts"></div>
 
-                try {
-                    const resp = await fetch("/search?q=" + encodeURIComponent(query), {
-                        signal: currentController.signal,
-                    });
-                    if (!resp.ok) return;
-                    const data = await resp.json();
-                    renderSuggestions(data, query);
-                } catch (err) {
-                    if (err.name !== "AbortError") {
-                        closeList();
-                    }
-                }
-            }
-
-            input.addEventListener("input", function () {
-                resetHiddenSelection();
-                updateClearButton();
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(() => {
-                    fetchSuggestions(input.value);
-                }, 180);
-            });
-
-            input.addEventListener("focus", function () {
-                fetchSuggestions(input.value);
-            });
-
-            input.addEventListener("keydown", function (e) {
-                if (!listEl.classList.contains("open")) {
-                    if (e.key === "ArrowDown") {
-                        fetchSuggestions(input.value);
-                    }
-                    return;
-                }
-
-                if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    setActive(activeIndex + 1);
-                } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    setActive(activeIndex - 1);
-                } else if (e.key === "Enter" && activeIndex >= 0 && items[activeIndex]) {
-                    e.preventDefault();
-                    selectSuggestion(items[activeIndex]);
-                } else if (e.key === "Escape") {
-                    closeList();
-                }
-            });
-
-            clearBtn.addEventListener("click", function () {
-                input.value = "";
-                resetHiddenSelection();
-                updateClearButton();
-                input.focus();
-                fetchSuggestions("");
-            });
-
-            document.addEventListener("click", function (e) {
-                if (!form.contains(e.target)) {
-                    closeList();
-                }
-            });
-
-            updateClearButton();
-        })();
-    </script>
+<script>
+  window.__MOVIEHUB__ = {
+    stats: {{ stats | tojson }},
+    moods: {{ moods | tojson }},
+    weights: {{ weights | tojson }},
+    uid: "{{ cookie_uid }}"
+  };
+</script>
+<script src="/static/js/app.js" defer></script>
 </body>
 </html>

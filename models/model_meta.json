@@ -1,0 +1,27 @@
+{
+  "titles": 138,
+  "k": 4,
+  "k_scores": {
+    "4": 0.028,
+    "5": -0.0162,
+    "6": 0.0065,
+    "7": 0.0098,
+    "8": -0.0018,
+    "9": -0.027,
+    "10": -0.0071
+  },
+  "silhouette": 0.028,
+  "variance_ratio": 0.6041,
+  "vocab_size": 2628,
+  "weights": {
+    "content": 0.38,
+    "cluster": 0.1,
+    "mood": 0.16,
+    "rating": 0.14,
+    "novelty": 0.05,
+    "recency": 0.04,
+    "locale": 0.08,
+    "diversity": 0.05
+  },
+  "trained_at": "2026-12-02 08:11:36"
+}

@@ -1,0 +1,2491 @@
+{
+  "_note": "Static metadata for the bundled poster library. Keys are poster slugs used by app/static/posters/<slug>.webp. 'locs' are the original IMDb filming locations used by the location-aware recommender. 'moods' feed the audience-signal vector.",
+  "genres": {
+    "raya-and-the-last-dragon": [
+      "Animation",
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "dune-part-two": [
+      "Sci-Fi",
+      "Adventure",
+      "Drama"
+    ],
+    "oppenheimer": [
+      "Biography",
+      "Drama",
+      "History"
+    ],
+    "interstellar": [
+      "Sci-Fi",
+      "Adventure",
+      "Drama"
+    ],
+    "inception": [
+      "Sci-Fi",
+      "Thriller",
+      "Action"
+    ],
+    "blade-runner-2049": [
+      "Sci-Fi",
+      "Mystery",
+      "Thriller"
+    ],
+    "the-batman": [
+      "Action",
+      "Crime",
+      "Mystery"
+    ],
+    "the-dark-knight": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "spider-verse": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "no-way-home": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "john-wick": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "mad-max-fury-road": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "gladiator": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "everything-everywhere": [
+      "Comedy",
+      "Action",
+      "Fantasy"
+    ],
+    "parasite": [
+      "Thriller",
+      "Drama",
+      "Comedy"
+    ],
+    "top-gun-maverick": [
+      "Action",
+      "Drama"
+    ],
+    "avatar-way-of-water": [
+      "Sci-Fi",
+      "Adventure",
+      "Fantasy"
+    ],
+    "deadpool": [
+      "Action",
+      "Comedy",
+      "Adventure"
+    ],
+    "arrival": [
+      "Sci-Fi",
+      "Drama",
+      "Mystery"
+    ],
+    "shawshank": [
+      "Drama"
+    ],
+    "pulp-fiction": [
+      "Crime",
+      "Drama"
+    ],
+    "the-matrix": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "la-la-land": [
+      "Romance",
+      "Music",
+      "Drama"
+    ],
+    "spirited-away": [
+      "Animation",
+      "Fantasy",
+      "Adventure"
+    ],
+    "titanic": [
+      "Romance",
+      "Drama"
+    ],
+    "casino-royale": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "whiplash": [
+      "Drama",
+      "Music"
+    ],
+    "get-out": [
+      "Thriller",
+      "Horror",
+      "Mystery"
+    ],
+    "grand-budapest": [
+      "Comedy",
+      "Adventure",
+      "Crime"
+    ],
+    "joker": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "knives-out": [
+      "Comedy",
+      "Mystery",
+      "Crime"
+    ],
+    "the-godfather": [
+      "Crime",
+      "Drama"
+    ],
+    "barbie": [
+      "Comedy",
+      "Fantasy",
+      "Adventure"
+    ],
+    "sholay": [
+      "Action",
+      "Drama"
+    ],
+    "mother-india": [
+      "Drama",
+      "Family"
+    ],
+    "mughal-e-azam": [
+      "Drama",
+      "Romance",
+      "History"
+    ],
+    "deewaar": [
+      "Action",
+      "Drama",
+      "Crime"
+    ],
+    "guide": [
+      "Drama",
+      "Romance",
+      "Music"
+    ],
+    "andaz-apna-apna": [
+      "Comedy",
+      "Romance"
+    ],
+    "ddlj": [
+      "Romance",
+      "Drama",
+      "Comedy"
+    ],
+    "k3g": [
+      "Drama",
+      "Romance",
+      "Family"
+    ],
+    "lagaan": [
+      "Drama",
+      "Sport",
+      "Musical"
+    ],
+    "taare-zameen-par": [
+      "Drama",
+      "Family"
+    ],
+    "3-idiots": [
+      "Comedy",
+      "Drama"
+    ],
+    "swades": [
+      "Drama"
+    ],
+    "rang-de-basanti": [
+      "Drama",
+      "History"
+    ],
+    "dil-chahta-hai": [
+      "Drama",
+      "Comedy",
+      "Romance"
+    ],
+    "pk": [
+      "Comedy",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "bajrangi-bhaijaan": [
+      "Drama",
+      "Action",
+      "Family"
+    ],
+    "sultan": [
+      "Drama",
+      "Sport",
+      "Action"
+    ],
+    "chak-de-india": [
+      "Drama",
+      "Sport"
+    ],
+    "dangal": [
+      "Drama",
+      "Sport",
+      "Biography"
+    ],
+    "queen": [
+      "Drama",
+      "Comedy",
+      "Adventure"
+    ],
+    "barfi": [
+      "Drama",
+      "Romance",
+      "Comedy"
+    ],
+    "kahaani": [
+      "Thriller",
+      "Mystery",
+      "Drama"
+    ],
+    "drishyam": [
+      "Thriller",
+      "Drama",
+      "Crime"
+    ],
+    "andhadhun": [
+      "Thriller",
+      "Comedy",
+      "Crime"
+    ],
+    "gully-boy": [
+      "Drama",
+      "Music"
+    ],
+    "uri": [
+      "Action",
+      "Drama",
+      "War"
+    ],
+    "drishyam-2": [
+      "Thriller",
+      "Drama",
+      "Crime"
+    ],
+    "haider": [
+      "Drama",
+      "Thriller",
+      "Crime"
+    ],
+    "udta-punjab": [
+      "Drama",
+      "Crime"
+    ],
+    "pink": [
+      "Drama",
+      "Thriller"
+    ],
+    "badla": [
+      "Thriller",
+      "Mystery",
+      "Crime"
+    ],
+    "raazi": [
+      "Drama",
+      "Thriller",
+      "War"
+    ],
+    "talaash": [
+      "Thriller",
+      "Mystery",
+      "Drama"
+    ],
+    "special-26": [
+      "Thriller",
+      "Crime",
+      "Drama"
+    ],
+    "a-wednesday": [
+      "Thriller",
+      "Drama",
+      "Crime"
+    ],
+    "bhool-bhulaiyaa": [
+      "Comedy",
+      "Horror",
+      "Mystery"
+    ],
+    "hera-pheri": [
+      "Comedy",
+      "Crime"
+    ],
+    "welcome": [
+      "Comedy",
+      "Crime"
+    ],
+    "golmaal": [
+      "Comedy"
+    ],
+    "chupke-chupke": [
+      "Comedy",
+      "Romance"
+    ],
+    "padosan": [
+      "Comedy",
+      "Romance",
+      "Music"
+    ],
+    "amar-akbar-anthony": [
+      "Comedy",
+      "Drama",
+      "Family"
+    ],
+    "don-1978": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "don-2": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "krrish": [
+      "Action",
+      "Sci-Fi",
+      "Fantasy"
+    ],
+    "ra-one": [
+      "Action",
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "munna-bhai-mbbs": [
+      "Comedy",
+      "Drama"
+    ],
+    "lage-raho-munna-bhai": [
+      "Comedy",
+      "Drama"
+    ],
+    "my-name-is-khan": [
+      "Drama",
+      "Romance"
+    ],
+    "karan-arjun": [
+      "Drama",
+      "Fantasy",
+      "Action"
+    ],
+    "gadar": [
+      "Drama",
+      "Romance",
+      "Action"
+    ],
+    "jab-we-met": [
+      "Romance",
+      "Comedy",
+      "Drama"
+    ],
+    "kal-ho-naa-ho": [
+      "Drama",
+      "Romance",
+      "Comedy"
+    ],
+    "veer-zaara": [
+      "Drama",
+      "Romance",
+      "Musical"
+    ],
+    "rockstar": [
+      "Drama",
+      "Music",
+      "Romance"
+    ],
+    "aashiqui-2": [
+      "Drama",
+      "Music",
+      "Romance"
+    ],
+    "sanju": [
+      "Biography",
+      "Drama",
+      "Comedy"
+    ],
+    "kesari": [
+      "Action",
+      "Drama",
+      "War",
+      "History"
+    ],
+    "tanhaji": [
+      "Action",
+      "Drama",
+      "War",
+      "History"
+    ],
+    "bhuj": [
+      "Action",
+      "War",
+      "History"
+    ],
+    "paan-singh-tomar": [
+      "Biography",
+      "Drama",
+      "Sport",
+      "Crime"
+    ],
+    "ms-dhoni": [
+      "Biography",
+      "Drama",
+      "Sport"
+    ],
+    "bhaag-milkha-bhaag": [
+      "Biography",
+      "Drama",
+      "Sport"
+    ],
+    "october": [
+      "Drama",
+      "Romance"
+    ],
+    "udaan": [
+      "Drama"
+    ],
+    "masaan": [
+      "Drama",
+      "Romance"
+    ],
+    "lunchbox": [
+      "Drama",
+      "Romance"
+    ],
+    "newton": [
+      "Comedy",
+      "Drama"
+    ],
+    "article-15": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "baahubali-the-beginning": [
+      "Action",
+      "Drama",
+      "Fantasy"
+    ],
+    "baahubali-2": [
+      "Action",
+      "Drama",
+      "Fantasy"
+    ],
+    "rrr": [
+      "Action",
+      "Drama",
+      "Adventure"
+    ],
+    "kgf-chapter-2": [
+      "Action",
+      "Drama",
+      "Crime"
+    ],
+    "pushpa": [
+      "Action",
+      "Drama",
+      "Crime"
+    ],
+    "vikram": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "jai-bhim": [
+      "Drama",
+      "Crime"
+    ],
+    "soorarai-pottru": [
+      "Drama",
+      "Adventure",
+      "Biography"
+    ],
+    "super-deluxe": [
+      "Drama",
+      "Thriller",
+      "Comedy"
+    ],
+    "asuran": [
+      "Action",
+      "Drama",
+      "Crime"
+    ],
+    "ratsasan": [
+      "Thriller",
+      "Crime",
+      "Mystery"
+    ],
+    "96": [
+      "Drama",
+      "Romance"
+    ],
+    "premam": [
+      "Drama",
+      "Romance",
+      "Comedy"
+    ],
+    "bangalore-days": [
+      "Drama",
+      "Comedy",
+      "Romance"
+    ],
+    "kantara": [
+      "Action",
+      "Drama",
+      "Fantasy"
+    ],
+    "lucia": [
+      "Thriller",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "eega": [
+      "Action",
+      "Fantasy",
+      "Drama"
+    ],
+    "arjun-reddy": [
+      "Drama",
+      "Romance"
+    ],
+    "jersey": [
+      "Drama",
+      "Sport"
+    ],
+    "vada-chennai": [
+      "Action",
+      "Drama",
+      "Crime"
+    ],
+    "rocketry": [
+      "Biography",
+      "Drama"
+    ],
+    "kaithi": [
+      "Action",
+      "Thriller"
+    ],
+    "thani-oruvan": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "master": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "vikram-vedha": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "enthiran": [
+      "Action",
+      "Sci-Fi",
+      "Adventure"
+    ]
+  },
+  "titles": {
+    "raya-and-the-last-dragon": "Raya and the Last Dragon",
+    "dune-part-two": "Dune: Part Two",
+    "oppenheimer": "Oppenheimer",
+    "interstellar": "Interstellar",
+    "inception": "Inception",
+    "blade-runner-2049": "Blade Runner 2049",
+    "the-batman": "The Batman",
+    "the-dark-knight": "The Dark Knight",
+    "spider-verse": "Spider-Man: Into the Spider-Verse",
+    "no-way-home": "Spider-Man: No Way Home",
+    "john-wick": "John Wick",
+    "mad-max-fury-road": "Mad Max: Fury Road",
+    "gladiator": "Gladiator",
+    "everything-everywhere": "Everything Everywhere All at Once",
+    "parasite": "Parasite",
+    "top-gun-maverick": "Top Gun: Maverick",
+    "avatar-way-of-water": "Avatar: The Way of Water",
+    "deadpool": "Deadpool",
+    "arrival": "Arrival",
+    "shawshank": "The Shawshank Redemption",
+    "pulp-fiction": "Pulp Fiction",
+    "the-matrix": "The Matrix",
+    "la-la-land": "La La Land",
+    "spirited-away": "Spirited Away",
+    "titanic": "Titanic",
+    "casino-royale": "Casino Royale",
+    "whiplash": "Whiplash",
+    "get-out": "Get Out",
+    "grand-budapest": "The Grand Budapest Hotel",
+    "joker": "Joker",
+    "knives-out": "Knives Out",
+    "the-godfather": "The Godfather",
+    "barbie": "Barbie",
+    "sholay": "Sholay",
+    "mother-india": "Mother India",
+    "mughal-e-azam": "Mughal-E-Azam",
+    "deewaar": "Deewaar",
+    "guide": "Guide",
+    "andaz-apna-apna": "Andaz Apna Apna",
+    "ddlj": "Dilwale Dulhania Le Jayenge",
+    "k3g": "Kabhi Khushi Kabhie Gham",
+    "lagaan": "Lagaan",
+    "taare-zameen-par": "Taare Zameen Par",
+    "3-idiots": "3 Idiots",
+    "swades": "Swades",
+    "rang-de-basanti": "Rang De Basanti",
+    "dil-chahta-hai": "Dil Chahta Hai",
+    "pk": "PK",
+    "bajrangi-bhaijaan": "Bajrangi Bhaijaan",
+    "sultan": "Sultan",
+    "chak-de-india": "Chak De India",
+    "dangal": "Dangal",
+    "queen": "Queen",
+    "barfi": "Barfi!",
+    "kahaani": "Kahaani",
+    "drishyam": "Drishyam",
+    "andhadhun": "Andhadhun",
+    "gully-boy": "Gully Boy",
+    "uri": "Uri: The Surgical Strike",
+    "drishyam-2": "Drishyam 2",
+    "haider": "Haider",
+    "udta-punjab": "Udta Punjab",
+    "pink": "Pink",
+    "badla": "Badla",
+    "raazi": "Raazi",
+    "talaash": "Talaash",
+    "special-26": "Special 26",
+    "a-wednesday": "A Wednesday",
+    "bhool-bhulaiyaa": "Bhool Bhulaiyaa",
+    "hera-pheri": "Hera Pheri",
+    "welcome": "Welcome",
+    "golmaal": "Golmaal",
+    "chupke-chupke": "Chupke Chupke",
+    "padosan": "Padosan",
+    "amar-akbar-anthony": "Amar Akbar Anthony",
+    "don-1978": "Don",
+    "don-2": "Don 2",
+    "krrish": "Krrish",
+    "ra-one": "Ra.One",
+    "munna-bhai-mbbs": "Munna Bhai M.B.B.S.",
+    "lage-raho-munna-bhai": "Lage Raho Munna Bhai",
+    "my-name-is-khan": "My Name Is Khan",
+    "karan-arjun": "Karan Arjun",
+    "gadar": "Gadar: Ek Prem Katha",
+    "jab-we-met": "Jab We Met",
+    "kal-ho-naa-ho": "Kal Ho Naa Ho",
+    "veer-zaara": "Veer-Zaara",
+    "rockstar": "Rockstar",
+    "aashiqui-2": "Aashiqui 2",
+    "sanju": "Sanju",
+    "kesari": "Kesari",
+    "tanhaji": "Tanhaji",
+    "bhuj": "Bhuj: The Pride of India",
+    "paan-singh-tomar": "Paan Singh Tomar",
+    "ms-dhoni": "M.S. Dhoni: The Untold Story",
+    "bhaag-milkha-bhaag": "Bhaag Milkha Bhaag",
+    "october": "October",
+    "udaan": "Udaan",
+    "masaan": "Masaan",
+    "lunchbox": "The Lunchbox",
+    "newton": "Newton",
+    "article-15": "Article 15",
+    "baahubali-the-beginning": "Baahubali: The Beginning",
+    "baahubali-2": "Baahubali 2: The Conclusion",
+    "rrr": "RRR",
+    "kgf-chapter-2": "KGF: Chapter 2",
+    "pushpa": "Pushpa: The Rise",
+    "vikram": "Vikram",
+    "jai-bhim": "Jai Bhim",
+    "soorarai-pottru": "Soorarai Pottru",
+    "super-deluxe": "Super Deluxe",
+    "asuran": "Asuran",
+    "ratsasan": "Ratsasan",
+    "96": "96",
+    "premam": "Premam",
+    "bangalore-days": "Bangalore Days",
+    "kantara": "Kantara",
+    "lucia": "Lucia",
+    "eega": "Eega",
+    "arjun-reddy": "Arjun Reddy",
+    "jersey": "Jersey",
+    "vada-chennai": "Vada Chennai",
+    "rocketry": "Rocketry: The Nambi Effect",
+    "kaithi": "Kaithi",
+    "thani-oruvan": "Thani Oruvan",
+    "master": "Master",
+    "vikram-vedha": "Vikram Vedha",
+    "enthiran": "Enthiran"
+  },
+  "years": {
+    "raya-and-the-last-dragon": 2021,
+    "dune-part-two": 2024,
+    "oppenheimer": 2023,
+    "interstellar": 2014,
+    "inception": 2010,
+    "blade-runner-2049": 2017,
+    "the-batman": 2022,
+    "the-dark-knight": 2008,
+    "spider-verse": 2018,
+    "no-way-home": 2021,
+    "john-wick": 2014,
+    "mad-max-fury-road": 2015,
+    "gladiator": 2000,
+    "everything-everywhere": 2022,
+    "parasite": 2019,
+    "top-gun-maverick": 2022,
+    "avatar-way-of-water": 2022,
+    "deadpool": 2016,
+    "arrival": 2016,
+    "shawshank": 1994,
+    "pulp-fiction": 1994,
+    "the-matrix": 1999,
+    "la-la-land": 2016,
+    "spirited-away": 2001,
+    "titanic": 1997,
+    "casino-royale": 2006,
+    "whiplash": 2014,
+    "get-out": 2017,
+    "grand-budapest": 2014,
+    "joker": 2019,
+    "knives-out": 2019,
+    "the-godfather": 1972,
+    "barbie": 2023,
+    "sholay": 1975,
+    "mother-india": 1957,
+    "mughal-e-azam": 1960,
+    "deewaar": 1975,
+    "guide": 1965,
+    "andaz-apna-apna": 1994,
+    "ddlj": 1995,
+    "k3g": 2001,
+    "lagaan": 2001,
+    "taare-zameen-par": 2007,
+    "3-idiots": 2009,
+    "swades": 2004,
+    "rang-de-basanti": 2006,
+    "dil-chahta-hai": 2001,
+    "pk": 2014,
+    "bajrangi-bhaijaan": 2015,
+    "sultan": 2016,
+    "chak-de-india": 2007,
+    "dangal": 2016,
+    "queen": 2013,
+    "barfi": 2012,
+    "kahaani": 2012,
+    "drishyam": 2015,
+    "andhadhun": 2018,
+    "gully-boy": 2019,
+    "uri": 2019,
+    "drishyam-2": 2022,
+    "haider": 2014,
+    "udta-punjab": 2016,
+    "pink": 2016,
+    "badla": 2019,
+    "raazi": 2018,
+    "talaash": 2012,
+    "special-26": 2013,
+    "a-wednesday": 2008,
+    "bhool-bhulaiyaa": 2007,
+    "hera-pheri": 2000,
+    "welcome": 2007,
+    "golmaal": 2006,
+    "chupke-chupke": 1975,
+    "padosan": 1968,
+    "amar-akbar-anthony": 1977,
+    "don-1978": 1978,
+    "don-2": 2011,
+    "krrish": 2006,
+    "ra-one": 2011,
+    "munna-bhai-mbbs": 2003,
+    "lage-raho-munna-bhai": 2006,
+    "my-name-is-khan": 2010,
+    "karan-arjun": 1995,
+    "gadar": 2001,
+    "jab-we-met": 2007,
+    "kal-ho-naa-ho": 2003,
+    "veer-zaara": 2004,
+    "rockstar": 2011,
+    "aashiqui-2": 2013,
+    "sanju": 2018,
+    "kesari": 2019,
+    "tanhaji": 2020,
+    "bhuj": 2021,
+    "paan-singh-tomar": 2012,
+    "ms-dhoni": 2016,
+    "bhaag-milkha-bhaag": 2013,
+    "october": 2018,
+    "udaan": 2010,
+    "masaan": 2015,
+    "lunchbox": 2013,
+    "newton": 2017,
+    "article-15": 2019,
+    "baahubali-the-beginning": 2015,
+    "baahubali-2": 2017,
+    "rrr": 2022,
+    "kgf-chapter-2": 2022,
+    "pushpa": 2021,
+    "vikram": 2022,
+    "jai-bhim": 2021,
+    "soorarai-pottru": 2020,
+    "super-deluxe": 2019,
+    "asuran": 2019,
+    "ratsasan": 2018,
+    "96": 2018,
+    "premam": 2015,
+    "bangalore-days": 2014,
+    "kantara": 2022,
+    "lucia": 2013,
+    "eega": 2012,
+    "arjun-reddy": 2017,
+    "jersey": 2019,
+    "vada-chennai": 2018,
+    "rocketry": 2022,
+    "kaithi": 2019,
+    "thani-oruvan": 2015,
+    "master": 2021,
+    "vikram-vedha": 2017,
+    "enthiran": 2010
+  },
+  "ratings": {
+    "raya-and-the-last-dragon": 7.3,
+    "dune-part-two": 8.5,
+    "oppenheimer": 8.3,
+    "interstellar": 8.7,
+    "inception": 8.8,
+    "blade-runner-2049": 8.0,
+    "the-batman": 7.8,
+    "the-dark-knight": 9.0,
+    "spider-verse": 8.4,
+    "no-way-home": 8.2,
+    "john-wick": 7.4,
+    "mad-max-fury-road": 8.1,
+    "gladiator": 8.5,
+    "everything-everywhere": 7.8,
+    "parasite": 8.5,
+    "top-gun-maverick": 8.2,
+    "avatar-way-of-water": 7.5,
+    "deadpool": 8.0,
+    "arrival": 7.9,
+    "shawshank": 9.3,
+    "pulp-fiction": 8.9,
+    "the-matrix": 8.7,
+    "la-la-land": 8.0,
+    "spirited-away": 8.6,
+    "titanic": 7.9,
+    "casino-royale": 8.0,
+    "whiplash": 8.5,
+    "get-out": 7.8,
+    "grand-budapest": 8.1,
+    "joker": 8.4,
+    "knives-out": 7.9,
+    "the-godfather": 9.2,
+    "barbie": 6.8,
+    "sholay": 8.1,
+    "mother-india": 8.0,
+    "mughal-e-azam": 8.1,
+    "deewaar": 7.9,
+    "guide": 7.9,
+    "andaz-apna-apna": 7.9,
+    "ddlj": 8.0,
+    "k3g": 7.2,
+    "lagaan": 8.1,
+    "taare-zameen-par": 8.3,
+    "3-idiots": 8.4,
+    "swades": 8.2,
+    "rang-de-basanti": 8.1,
+    "dil-chahta-hai": 7.9,
+    "pk": 8.1,
+    "bajrangi-bhaijaan": 8.0,
+    "sultan": 7.0,
+    "chak-de-india": 7.9,
+    "dangal": 8.3,
+    "queen": 8.1,
+    "barfi": 8.1,
+    "kahaani": 8.0,
+    "drishyam": 8.1,
+    "andhadhun": 8.2,
+    "gully-boy": 7.9,
+    "uri": 7.8,
+    "drishyam-2": 7.2,
+    "haider": 8.0,
+    "udta-punjab": 7.6,
+    "pink": 8.0,
+    "badla": 7.8,
+    "raazi": 7.7,
+    "talaash": 7.1,
+    "special-26": 7.8,
+    "a-wednesday": 8.0,
+    "bhool-bhulaiyaa": 7.3,
+    "hera-pheri": 8.1,
+    "welcome": 6.8,
+    "golmaal": 7.4,
+    "chupke-chupke": 7.9,
+    "padosan": 7.8,
+    "amar-akbar-anthony": 7.6,
+    "don-1978": 7.7,
+    "don-2": 7.2,
+    "krrish": 6.5,
+    "ra-one": 5.6,
+    "munna-bhai-mbbs": 8.0,
+    "lage-raho-munna-bhai": 7.9,
+    "my-name-is-khan": 7.9,
+    "karan-arjun": 7.1,
+    "gadar": 7.1,
+    "jab-we-met": 7.8,
+    "kal-ho-naa-ho": 7.8,
+    "veer-zaara": 7.8,
+    "rockstar": 7.6,
+    "aashiqui-2": 7.1,
+    "sanju": 7.9,
+    "kesari": 7.3,
+    "tanhaji": 7.2,
+    "bhuj": 4.5,
+    "paan-singh-tomar": 8.1,
+    "ms-dhoni": 7.9,
+    "bhaag-milkha-bhaag": 8.2,
+    "october": 7.4,
+    "udaan": 8.1,
+    "masaan": 8.1,
+    "lunchbox": 7.8,
+    "newton": 7.7,
+    "article-15": 8.0,
+    "baahubali-the-beginning": 8.0,
+    "baahubali-2": 8.2,
+    "rrr": 7.8,
+    "kgf-chapter-2": 8.2,
+    "pushpa": 7.6,
+    "vikram": 8.2,
+    "jai-bhim": 8.7,
+    "soorarai-pottru": 8.4,
+    "super-deluxe": 8.3,
+    "asuran": 8.4,
+    "ratsasan": 8.3,
+    "96": 8.5,
+    "premam": 8.2,
+    "bangalore-days": 8.2,
+    "kantara": 8.3,
+    "lucia": 8.3,
+    "eega": 7.7,
+    "arjun-reddy": 8.0,
+    "jersey": 8.6,
+    "vada-chennai": 8.3,
+    "rocketry": 8.0,
+    "kaithi": 8.5,
+    "thani-oruvan": 8.2,
+    "master": 7.3,
+    "vikram-vedha": 8.3,
+    "enthiran": 7.1
+  },
+  "locs": {
+    "raya-and-the-last-dragon": [],
+    "dune-part-two": [
+      "Budapest, Hungary",
+      "Wadi Rum, Jordan"
+    ],
+    "oppenheimer": [
+      "Los Alamos, New Mexico, USA",
+      "New York City, New York, USA"
+    ],
+    "interstellar": [
+      [
+        63.4,
+        -19.0
+      ],
+      [
+        64.1,
+        -21.9
+      ],
+      [
+        51.2,
+        -115.6
+      ]
+    ],
+    "inception": [
+      [
+        48.9,
+        2.3
+      ],
+      [
+        51.5,
+        -0.1
+      ],
+      [
+        33.8,
+        -118.4
+      ],
+      [
+        47.6,
+        -122.3
+      ],
+      [
+        19.4,
+        -99.1
+      ]
+    ],
+    "blade-runner-2049": [
+      "Budapest, Hungary",
+      "Reykjavík, Iceland"
+    ],
+    "the-batman": [
+      [
+        55.9,
+        -3.2
+      ],
+      [
+        51.5,
+        -0.1
+      ],
+      [
+        53.5,
+        -2.2
+      ]
+    ],
+    "the-dark-knight": [
+      [
+        41.9,
+        -87.6
+      ],
+      [
+        51.5,
+        -0.1
+      ]
+    ],
+    "spider-verse": [
+      "New York City, New York, USA"
+    ],
+    "no-way-home": [
+      [
+        40.7,
+        -74.0
+      ],
+      [
+        33.7,
+        -84.4
+      ]
+    ],
+    "john-wick": [
+      "New York City, New York, USA"
+    ],
+    "mad-max-fury-road": [
+      "Namib Desert, Namibia"
+    ],
+    "gladiator": [
+      "Ouarzazate, Morocco",
+      "Fort Ricasoli, Malta"
+    ],
+    "everything-everywhere": [
+      "Los Angeles, California, USA"
+    ],
+    "parasite": [
+      "Seoul, South Korea"
+    ],
+    "top-gun-maverick": [
+      [
+        32.7,
+        -117.2
+      ],
+      [
+        36.2,
+        -115.1
+      ]
+    ],
+    "avatar-way-of-water": [
+      "Wellington, New Zealand"
+    ],
+    "deadpool": [
+      [
+        49.3,
+        -123.0
+      ]
+    ],
+    "arrival": [
+      "Montreal, Quebec, Canada"
+    ],
+    "shawshank": [
+      "Mansfield, Ohio, USA"
+    ],
+    "pulp-fiction": [
+      "Los Angeles, California, USA"
+    ],
+    "the-matrix": [
+      [
+        33.9,
+        151.2
+      ],
+      [
+        "San Francisco, California, USA"
+      ]
+    ],
+    "la-la-land": [
+      "Los Angeles, California, USA"
+    ],
+    "spirited-away": [],
+    "titanic": [
+      "Rosarito, Mexico",
+      "Halifax, Nova Scotia, Canada"
+    ],
+    "casino-royale": [
+      [
+        45.4,
+        12.3
+      ],
+      [
+        50.5,
+        14.4
+      ],
+      [
+        "Nassau, Bahamas"
+      ],
+      [
+        "Prague, Czech Republic"
+      ]
+    ],
+    "whiplash": [
+      "Los Angeles, California, USA"
+    ],
+    "get-out": [
+      "Los Angeles, California, USA"
+    ],
+    "grand-budapest": [
+      "Görlitz, Germany"
+    ],
+    "joker": [
+      "New York City, New York, USA",
+      "Newark, New Jersey, USA"
+    ],
+    "knives-out": [
+      "Boston, Massachusetts, USA"
+    ],
+    "the-godfather": [
+      "New York City, New York, USA",
+      "Sicily, Italy"
+    ],
+    "barbie": [
+      "Los Angeles, California, USA"
+    ],
+    "sholay": [
+      "Ramnagar, Karnataka, India"
+    ],
+    "mother-india": [],
+    "mughal-e-azam": [],
+    "deewaar": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "guide": [
+      "Udaipur, Rajasthan, India"
+    ],
+    "andaz-apna-apna": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "ddlj": [
+      "Amritsar, Punjab, India",
+      "London, England, UK"
+    ],
+    "k3g": [
+      [
+        22.6,
+        88.4
+      ],
+      [
+        51.5,
+        -0.1
+      ],
+      [
+        48.9,
+        2.3
+      ]
+    ],
+    "lagaan": [
+      "Bhuj, Gujarat, India"
+    ],
+    "taare-zameen-par": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "3-idiots": [
+      "Ladakh, India",
+      "Bengaluru, Karnataka, India",
+      "Pune, Maharashtra, India"
+    ],
+    "swades": [
+      "Satyamangalam, Tamil Nadu, India"
+    ],
+    "rang-de-basanti": [
+      "Delhi, India",
+      "Jaipur, Rajasthan, India"
+    ],
+    "dil-chahta-hai": [
+      "Sydney, Australia",
+      "Goa, India"
+    ],
+    "pk": [
+      "Delhi, India",
+      "Rajasthan, India",
+      "Belgium"
+    ],
+    "bajrangi-bhaijaan": [
+      "Pune, Maharashtra, India",
+      "Ladakh, India"
+    ],
+    "sultan": [
+      "Pune, Maharashtra, India",
+      "Haryana, India"
+    ],
+    "chak-de-india": [
+      "Ludhiana, Punjab, India",
+      "Auckland, New Zealand"
+    ],
+    "dangal": [
+      "Ludhiana, Punjab, India",
+      "Haryana, India"
+    ],
+    "queen": [
+      [
+        "Delhi, India"
+      ],
+      [
+        48.9,
+        2.3
+      ],
+      [
+        52.4,
+        4.9
+      ]
+    ],
+    "barfi": [
+      "Darjeeling, West Bengal, India",
+      "Mumbai, Maharashtra, India"
+    ],
+    "kahaani": [
+      "Kolkata, West Bengal, India"
+    ],
+    "drishyam": [
+      "Goa, India",
+      "Pune, Maharashtra, India"
+    ],
+    "andhadhun": [
+      "Pune, Maharashtra, India"
+    ],
+    "gully-boy": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "uri": [
+      "Dehradun, Uttarakhand, India"
+    ],
+    "drishyam-2": [
+      "Goa, India"
+    ],
+    "haider": [
+      "Kashmir, India"
+    ],
+    "udta-punjab": [
+      "Punjab, India"
+    ],
+    "pink": [
+      "Delhi, India"
+    ],
+    "badla": [
+      "Glasgow, Scotland, UK",
+      "Mumbai, Maharashtra, India"
+    ],
+    "raazi": [
+      "Mumbai, Maharashtra, India",
+      "Kashmir, India"
+    ],
+    "talaash": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "special-26": [
+      "Kolkata, West Bengal, India",
+      "Mumbai, Maharashtra, India"
+    ],
+    "a-wednesday": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "bhool-bhulaiyaa": [
+      "Jaipur, Rajasthan, India"
+    ],
+    "hera-pheri": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "welcome": [
+      "Dubai, UAE",
+      "Mumbai, Maharashtra, India"
+    ],
+    "golmaal": [
+      "Mumbai, Maharashtra, India",
+      "Goa, India"
+    ],
+    "chupke-chupke": [
+      "Delhi, India",
+      "Allahabad, Uttar Pradesh, India"
+    ],
+    "padosan": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "amar-akbar-anthony": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "don-1978": [
+      "Mumbai, Maharashtra, India",
+      "Paris, France"
+    ],
+    "don-2": [
+      "Berlin, Germany",
+      "Kuala Lumpur, Malaysia"
+    ],
+    "krrish": [
+      "Singapore",
+      "Manali, Himachal Pradesh, India"
+    ],
+    "ra-one": [
+      "London, England, UK",
+      "Mumbai, Maharashtra, India"
+    ],
+    "munna-bhai-mbbs": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "lage-raho-munna-bhai": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "my-name-is-khan": [
+      "Mumbai, Maharashtra, India",
+      "New York City, New York, USA"
+    ],
+    "karan-arjun": [
+      "Rajasthan, India"
+    ],
+    "gadar": [
+      "Amritsar, Punjab, India",
+      "Lahore, Pakistan"
+    ],
+    "jab-we-met": [
+      "Mumbai, Maharashtra, India",
+      "Punjab, India"
+    ],
+    "kal-ho-naa-ho": [
+      "New York City, New York, USA"
+    ],
+    "veer-zaara": [
+      "Punjab, India",
+      "Lahore, Pakistan",
+      "Venice, Italy"
+    ],
+    "rockstar": [
+      "Delhi, India",
+      "Prague, Czech Republic",
+      "Kashmir, India"
+    ],
+    "aashiqui-2": [
+      "Goa, India",
+      "Mumbai, Maharashtra, India"
+    ],
+    "sanju": [
+      "Mumbai, Maharashtra, India",
+      "New York City, New York, USA"
+    ],
+    "kesari": [
+      "Mumbai, Maharashtra, India",
+      "Jaisalmer, Rajasthan, India"
+    ],
+    "tanhaji": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "bhuj": [
+      "Bhuj, Gujarat, India"
+    ],
+    "paan-singh-tomar": [
+      "Chambal, Madhya Pradesh, India"
+    ],
+    "ms-dhoni": [
+      "Ranchi, Jharkhand, India"
+    ],
+    "bhaag-milkha-bhaag": [
+      "Punjab, India",
+      "Melbourne, Australia"
+    ],
+    "october": [
+      "Delhi, India"
+    ],
+    "udaan": [
+      "Jamshedpur, Jharkhand, India"
+    ],
+    "masaan": [
+      "Varanasi, Uttar Pradesh, India"
+    ],
+    "lunchbox": [
+      "Mumbai, Maharashtra, India"
+    ],
+    "newton": [
+      "Chhattisgarh, India"
+    ],
+    "article-15": [
+      "Haryana, India"
+    ],
+    "baahubali-the-beginning": [
+      "Mahabaleshwar, Maharashtra, India",
+      "Kerala, India"
+    ],
+    "baahubali-2": [
+      "Mahabaleshwar, Maharashtra, India"
+    ],
+    "rrr": [
+      "Hyderabad, Telangana, India",
+      "Ukraine"
+    ],
+    "kgf-chapter-2": [
+      "Bengaluru, Karnataka, India"
+    ],
+    "pushpa": [
+      "Seshachalam Hills, Andhra Pradesh, India"
+    ],
+    "vikram": [
+      "Chennai, Tamil Nadu, India"
+    ],
+    "jai-bhim": [
+      "Chennai, Tamil Nadu, India"
+    ],
+    "soorarai-pottru": [
+      "Madurai, Tamil Nadu, India"
+    ],
+    "super-deluxe": [
+      "Chennai, Tamil Nadu, India"
+    ],
+    "asuran": [
+      "Thoothukudi, Tamil Nadu, India"
+    ],
+    "ratsasan": [
+      "Chennai, Tamil Nadu, India"
+    ],
+    "96": [
+      "Chennai, Tamil Nadu, India",
+      "Kumbakonam, Tamil Nadu, India"
+    ],
+    "premam": [
+      "Aluva, Kerala, India",
+      "Goa, India"
+    ],
+    "bangalore-days": [
+      "Bengaluru, Karnataka, India"
+    ],
+    "kantara": [
+      "Keradi, Karnataka, India"
+    ],
+    "lucia": [
+      "Bengaluru, Karnataka, India"
+    ],
+    "eega": [
+      "Hyderabad, Telangana, India"
+    ],
+    "arjun-reddy": [
+      "Hyderabad, Telangana, India",
+      "Dehradun, Uttarakhand, India"
+    ],
+    "jersey": [
+      "Hyderabad, Telangana, India"
+    ],
+    "vada-chennai": [
+      "Chennai, Tamil Nadu, India"
+    ],
+    "rocketry": [
+      "Bengaluru, Karnataka, India",
+      "Kanyakumari, Tamil Nadu, India"
+    ],
+    "kaithi": [
+      "Chennai, Tamil Nadu, India"
+    ],
+    "thani-oruvan": [
+      "Chennai, Tamil Nadu, India"
+    ],
+    "master": [
+      "Chennai, Tamil Nadu, India",
+      "Tuticorin, Tamil Nadu, India"
+    ],
+    "vikram-vedha": [
+      "Chennai, Tamil Nadu, India"
+    ],
+    "enthiran": [
+      "Chennai, Tamil Nadu, India"
+    ]
+  },
+  "moods": {
+    "raya-and-the-last-dragon": [
+      0.2,
+      0.25,
+      0.6,
+      0.1
+    ],
+    "dune-part-two": [
+      0.35,
+      0.9,
+      0.15,
+      0.3
+    ],
+    "oppenheimer": [
+      0.3,
+      0.8,
+      0.1,
+      0.2
+    ],
+    "interstellar": [
+      0.45,
+      0.75,
+      0.35,
+      0.25
+    ],
+    "inception": [
+      0.5,
+      0.85,
+      0.45,
+      0.5
+    ],
+    "blade-runner-2049": [
+      0.35,
+      0.5,
+      0.85,
+      0.6
+    ],
+    "the-batman": [
+      0.15,
+      0.75,
+      0.9,
+      0.7
+    ],
+    "the-dark-knight": [
+      0.15,
+      0.9,
+      0.85,
+      0.6
+    ],
+    "spider-verse": [
+      0.8,
+      0.45,
+      0.15,
+      0.3
+    ],
+    "no-way-home": [
+      0.45,
+      0.4,
+      0.4,
+      0.6
+    ],
+    "john-wick": [
+      0.1,
+      0.95,
+      0.7,
+      0.3
+    ],
+    "mad-max-fury-road": [
+      0.2,
+      1.0,
+      0.4,
+      0.2
+    ],
+    "gladiator": [
+      0.2,
+      0.85,
+      0.3,
+      0.5
+    ],
+    "everything-everywhere": [
+      0.95,
+      0.6,
+      0.5,
+      0.8
+    ],
+    "parasite": [
+      0.45,
+      0.4,
+      1.0,
+      0.8
+    ],
+    "top-gun-maverick": [
+      0.45,
+      0.6,
+      0.25,
+      0.2
+    ],
+    "avatar-way-of-water": [
+      0.35,
+      0.6,
+      0.3,
+      0.4
+    ],
+    "deadpool": [
+      0.95,
+      0.6,
+      0.2,
+      0.1
+    ],
+    "arrival": [
+      0.2,
+      0.25,
+      0.9,
+      0.7
+    ],
+    "shawshank": [
+      0.25,
+      0.15,
+      0.6,
+      0.8
+    ],
+    "pulp-fiction": [
+      0.5,
+      0.7,
+      0.6,
+      0.7
+    ],
+    "the-matrix": [
+      0.25,
+      0.8,
+      0.7,
+      0.9
+    ],
+    "la-la-land": [
+      0.6,
+      0.2,
+      0.25,
+      0.7
+    ],
+    "spirited-away": [
+      0.6,
+      0.2,
+      0.4,
+      0.5
+    ],
+    "titanic": [
+      0.25,
+      0.35,
+      0.35,
+      1.0
+    ],
+    "casino-royale": [
+      0.3,
+      0.85,
+      0.5,
+      0.2
+    ],
+    "whiplash": [
+      0.15,
+      0.45,
+      0.6,
+      0.6
+    ],
+    "get-out": [
+      0.25,
+      0.45,
+      1.0,
+      0.6
+    ],
+    "grand-budapest": [
+      0.9,
+      0.3,
+      0.35,
+      0.4
+    ],
+    "joker": [
+      0.25,
+      0.3,
+      1.0,
+      0.6
+    ],
+    "knives-out": [
+      0.75,
+      0.2,
+      0.5,
+      0.3
+    ],
+    "the-godfather": [
+      0.1,
+      0.5,
+      0.75,
+      0.7
+    ],
+    "barbie": [
+      0.95,
+      0.25,
+      0.1,
+      0.3
+    ],
+    "sholay": [
+      0.35,
+      0.8,
+      0.3,
+      0.4
+    ],
+    "mother-india": [
+      0.15,
+      0.3,
+      0.45,
+      0.9
+    ],
+    "mughal-e-azam": [
+      0.3,
+      0.4,
+      0.3,
+      0.9
+    ],
+    "deewaar": [
+      0.2,
+      0.7,
+      0.45,
+      0.5
+    ],
+    "guide": [
+      0.45,
+      0.3,
+      0.35,
+      0.7
+    ],
+    "andaz-apna-apna": [
+      1.0,
+      0.2,
+      0.1,
+      0.2
+    ],
+    "ddlj": [
+      0.55,
+      0.2,
+      0.15,
+      1.0
+    ],
+    "k3g": [
+      0.45,
+      0.25,
+      0.2,
+      0.85
+    ],
+    "lagaan": [
+      0.35,
+      0.6,
+      0.2,
+      0.5
+    ],
+    "taare-zameen-par": [
+      0.25,
+      0.15,
+      0.3,
+      0.9
+    ],
+    "3-idiots": [
+      0.85,
+      0.25,
+      0.15,
+      0.55
+    ],
+    "swades": [
+      0.3,
+      0.2,
+      0.25,
+      0.7
+    ],
+    "rang-de-basanti": [
+      0.5,
+      0.5,
+      0.4,
+      0.7
+    ],
+    "dil-chahta-hai": [
+      0.65,
+      0.2,
+      0.25,
+      0.65
+    ],
+    "pk": [
+      0.9,
+      0.25,
+      0.2,
+      0.4
+    ],
+    "bajrangi-bhaijaan": [
+      0.55,
+      0.4,
+      0.2,
+      0.7
+    ],
+    "sultan": [
+      0.35,
+      0.6,
+      0.2,
+      0.4
+    ],
+    "chak-de-india": [
+      0.4,
+      0.5,
+      0.2,
+      0.5
+    ],
+    "dangal": [
+      0.35,
+      0.55,
+      0.2,
+      0.6
+    ],
+    "queen": [
+      0.8,
+      0.2,
+      0.15,
+      0.45
+    ],
+    "barfi": [
+      0.7,
+      0.2,
+      0.2,
+      0.75
+    ],
+    "kahaani": [
+      0.2,
+      0.35,
+      0.9,
+      0.3
+    ],
+    "drishyam": [
+      0.25,
+      0.4,
+      0.85,
+      0.45
+    ],
+    "andhadhun": [
+      0.55,
+      0.4,
+      0.85,
+      0.4
+    ],
+    "gully-boy": [
+      0.35,
+      0.5,
+      0.35,
+      0.7
+    ],
+    "uri": [
+      0.2,
+      0.9,
+      0.35,
+      0.35
+    ],
+    "drishyam-2": [
+      0.25,
+      0.45,
+      0.9,
+      0.4
+    ],
+    "haider": [
+      0.15,
+      0.4,
+      0.85,
+      0.65
+    ],
+    "udta-punjab": [
+      0.2,
+      0.5,
+      0.85,
+      0.5
+    ],
+    "pink": [
+      0.2,
+      0.3,
+      0.75,
+      0.4
+    ],
+    "badla": [
+      0.2,
+      0.3,
+      0.9,
+      0.3
+    ],
+    "raazi": [
+      0.2,
+      0.45,
+      0.8,
+      0.4
+    ],
+    "talaash": [
+      0.2,
+      0.35,
+      0.9,
+      0.35
+    ],
+    "special-26": [
+      0.6,
+      0.35,
+      0.55,
+      0.25
+    ],
+    "a-wednesday": [
+      0.25,
+      0.4,
+      0.85,
+      0.3
+    ],
+    "bhool-bhulaiyaa": [
+      0.8,
+      0.3,
+      0.45,
+      0.15
+    ],
+    "hera-pheri": [
+      1.0,
+      0.3,
+      0.1,
+      0.1
+    ],
+    "welcome": [
+      0.95,
+      0.25,
+      0.1,
+      0.1
+    ],
+    "golmaal": [
+      0.95,
+      0.3,
+      0.1,
+      0.15
+    ],
+    "chupke-chupke": [
+      0.9,
+      0.15,
+      0.1,
+      0.2
+    ],
+    "padosan": [
+      0.9,
+      0.15,
+      0.1,
+      0.2
+    ],
+    "amar-akbar-anthony": [
+      0.85,
+      0.4,
+      0.1,
+      0.25
+    ],
+    "don-1978": [
+      0.35,
+      0.75,
+      0.5,
+      0.2
+    ],
+    "don-2": [
+      0.3,
+      0.85,
+      0.45,
+      0.2
+    ],
+    "krrish": [
+      0.45,
+      0.7,
+      0.2,
+      0.3
+    ],
+    "ra-one": [
+      0.5,
+      0.65,
+      0.2,
+      0.25
+    ],
+    "munna-bhai-mbbs": [
+      0.9,
+      0.2,
+      0.15,
+      0.3
+    ],
+    "lage-raho-munna-bhai": [
+      0.9,
+      0.2,
+      0.15,
+      0.3
+    ],
+    "my-name-is-khan": [
+      0.3,
+      0.2,
+      0.4,
+      0.85
+    ],
+    "karan-arjun": [
+      0.35,
+      0.6,
+      0.3,
+      0.6
+    ],
+    "gadar": [
+      0.3,
+      0.7,
+      0.35,
+      0.6
+    ],
+    "jab-we-met": [
+      0.85,
+      0.2,
+      0.15,
+      0.7
+    ],
+    "kal-ho-naa-ho": [
+      0.55,
+      0.2,
+      0.25,
+      0.8
+    ],
+    "veer-zaara": [
+      0.4,
+      0.25,
+      0.3,
+      0.9
+    ],
+    "rockstar": [
+      0.4,
+      0.3,
+      0.5,
+      0.75
+    ],
+    "aashiqui-2": [
+      0.25,
+      0.2,
+      0.55,
+      0.9
+    ],
+    "sanju": [
+      0.6,
+      0.35,
+      0.35,
+      0.6
+    ],
+    "kesari": [
+      0.3,
+      0.85,
+      0.25,
+      0.4
+    ],
+    "tanhaji": [
+      0.25,
+      0.9,
+      0.25,
+      0.4
+    ],
+    "bhuj": [
+      0.25,
+      0.85,
+      0.25,
+      0.4
+    ],
+    "paan-singh-tomar": [
+      0.3,
+      0.6,
+      0.4,
+      0.5
+    ],
+    "ms-dhoni": [
+      0.4,
+      0.4,
+      0.25,
+      0.5
+    ],
+    "bhaag-milkha-bhaag": [
+      0.35,
+      0.5,
+      0.25,
+      0.6
+    ],
+    "october": [
+      0.25,
+      0.15,
+      0.4,
+      0.8
+    ],
+    "udaan": [
+      0.2,
+      0.15,
+      0.5,
+      0.75
+    ],
+    "masaan": [
+      0.25,
+      0.15,
+      0.5,
+      0.85
+    ],
+    "lunchbox": [
+      0.4,
+      0.15,
+      0.3,
+      0.8
+    ],
+    "newton": [
+      0.6,
+      0.25,
+      0.3,
+      0.4
+    ],
+    "article-15": [
+      0.2,
+      0.4,
+      0.85,
+      0.45
+    ],
+    "baahubali-the-beginning": [
+      0.3,
+      0.85,
+      0.25,
+      0.4
+    ],
+    "baahubali-2": [
+      0.3,
+      0.95,
+      0.25,
+      0.45
+    ],
+    "rrr": [
+      0.4,
+      1.0,
+      0.25,
+      0.35
+    ],
+    "kgf-chapter-2": [
+      0.2,
+      0.95,
+      0.4,
+      0.3
+    ],
+    "pushpa": [
+      0.3,
+      0.9,
+      0.4,
+      0.25
+    ],
+    "vikram": [
+      0.25,
+      0.85,
+      0.6,
+      0.3
+    ],
+    "jai-bhim": [
+      0.2,
+      0.35,
+      0.55,
+      0.6
+    ],
+    "soorarai-pottru": [
+      0.4,
+      0.5,
+      0.25,
+      0.5
+    ],
+    "super-deluxe": [
+      0.4,
+      0.45,
+      0.85,
+      0.5
+    ],
+    "asuran": [
+      0.2,
+      0.8,
+      0.5,
+      0.4
+    ],
+    "ratsasan": [
+      0.2,
+      0.45,
+      1.0,
+      0.3
+    ],
+    "96": [
+      0.35,
+      0.15,
+      0.35,
+      0.9
+    ],
+    "premam": [
+      0.6,
+      0.2,
+      0.2,
+      0.65
+    ],
+    "bangalore-days": [
+      0.7,
+      0.25,
+      0.2,
+      0.5
+    ],
+    "kantara": [
+      0.3,
+      0.85,
+      0.35,
+      0.45
+    ],
+    "lucia": [
+      0.4,
+      0.35,
+      0.8,
+      0.4
+    ],
+    "eega": [
+      0.6,
+      0.6,
+      0.25,
+      0.2
+    ],
+    "arjun-reddy": [
+      0.3,
+      0.4,
+      0.5,
+      0.7
+    ],
+    "jersey": [
+      0.4,
+      0.4,
+      0.3,
+      0.6
+    ],
+    "vada-chennai": [
+      0.15,
+      0.8,
+      0.7,
+      0.3
+    ],
+    "rocketry": [
+      0.4,
+      0.45,
+      0.25,
+      0.5
+    ],
+    "kaithi": [
+      0.15,
+      0.9,
+      0.5,
+      0.15
+    ],
+    "thani-oruvan": [
+      0.2,
+      0.8,
+      0.6,
+      0.2
+    ],
+    "master": [
+      0.3,
+      0.85,
+      0.45,
+      0.2
+    ],
+    "vikram-vedha": [
+      0.3,
+      0.8,
+      0.6,
+      0.25
+    ],
+    "enthiran": [
+      0.55,
+      0.65,
+      0.3,
+      0.3
+    ]
+  },
+  "series": {
+    "stranger-things": {
+      "title": "Stranger Things",
+      "year": 2016,
+      "genres": [
+        "Sci-Fi",
+        "Horror",
+        "Mystery"
+      ],
+      "rating": 8.7,
+      "poster": "stranger-things",
+      "tagline": "Every ending has a beginning. The Upside Down is calling.",
+      "blurb": "In Hawkins, Indiana, a missing boy cracks open a door to a dimension of monsters, government secrets and a girl with a shaved head and a very loud scream.",
+      "moods": [
+        0.15,
+        0.45,
+        0.95,
+        0.55
+      ]
+    },
+    "breaking-bad": {
+      "title": "Breaking Bad",
+      "year": 2008,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 9.5,
+      "poster": "breaking-bad",
+      "tagline": "Say my name. The empire is built one cook at a time.",
+      "blurb": "A high-school chemistry teacher with a terminal diagnosis cooks meth to secure his family's future and turns into the most feared man in the desert.",
+      "moods": [
+        0.2,
+        0.55,
+        0.95,
+        0.45
+      ]
+    },
+    "game-of-thrones": {
+      "title": "Game of Thrones",
+      "year": 2011,
+      "genres": [
+        "Fantasy",
+        "Drama",
+        "Action"
+      ],
+      "rating": 9.2,
+      "poster": "game-of-thrones",
+      "tagline": "Winter is coming. Every throne is paid for in blood.",
+      "blurb": "Seven kingdoms, one Iron Throne, and a wall of ice holding back the dead. Noble houses scheme, armies march and dragons hatch.",
+      "moods": [
+        0.25,
+        0.85,
+        0.55,
+        0.6
+      ]
+    },
+    "money-heist": {
+      "title": "Money Heist",
+      "year": 2017,
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "rating": 8.2,
+      "poster": "money-heist",
+      "tagline": "Bella ciao. The biggest heist is the one you plan twice.",
+      "blurb": "The Professor recruits eight strangers with city code names to storm the Royal Mint of Spain and print their own fortune while the world watches.",
+      "moods": [
+        0.35,
+        0.9,
+        0.75,
+        0.5
+      ]
+    },
+    "dark": {
+      "title": "Dark",
+      "year": 2017,
+      "genres": [
+        "Sci-Fi",
+        "Mystery",
+        "Thriller"
+      ],
+      "rating": 8.7,
+      "poster": "dark",
+      "tagline": "The end is the beginning. Time is not a line.",
+      "blurb": "A missing child in the German town of Winden unspools four families and four timelines tangled around a cave that does not obey the clock.",
+      "moods": [
+        0.1,
+        0.3,
+        1.0,
+        0.65
+      ]
+    },
+    "squid-game": {
+      "title": "Squid Game",
+      "year": 2021,
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Action"
+      ],
+      "rating": 8.0,
+      "poster": "squid-game",
+      "tagline": "445 million reasons to play. One reason to stop.",
+      "blurb": "Debt-ridden players accept an anonymous invite to compete in children's games for a fortune, where losing is not an option and the masked guards are always watching.",
+      "moods": [
+        0.2,
+        0.7,
+        1.0,
+        0.5
+      ]
+    },
+    "the-crown": {
+      "title": "The Crown",
+      "year": 2016,
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "rating": 8.6,
+      "poster": "the-crown",
+      "tagline": "The crown must win. The woman must wait.",
+      "blurb": "A decades-spanning portrait of Queen Elizabeth II, tracing the public duty and private cost of wearing a 1.5kg piece of history.",
+      "moods": [
+        0.15,
+        0.2,
+        0.45,
+        0.85
+      ]
+    },
+    "loki": {
+      "title": "Loki",
+      "year": 2021,
+      "genres": [
+        "Sci-Fi",
+        "Fantasy",
+        "Adventure"
+      ],
+      "rating": 8.2,
+      "poster": "loki",
+      "tagline": "Glorious purpose on a broken timeline.",
+      "blurb": "The God of Mischief steps out of his brother's shadow and into an agency that polices time itself, where every branch is a crime and every variant is a mirror.",
+      "moods": [
+        0.7,
+        0.6,
+        0.4,
+        0.5
+      ]
+    },
+    "mirzapur": {
+      "title": "Mirzapur",
+      "year": 2018,
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "rating": 8.6,
+      "poster": "mirzapur",
+      "tagline": "Guns, guts and the seat of power in the badlands of UP.",
+      "blurb": "A dreaded mafia don rules Mirzapur's carpet trade and gun empire, and two brothers from the street are drawn into the succession war.",
+      "moods": [
+        0.2,
+        0.9,
+        0.8,
+        0.4
+      ]
+    },
+    "sacred-games": {
+      "title": "Sacred Games",
+      "year": 2018,
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 8.5,
+      "poster": "sacred-games",
+      "tagline": "A city has many lives. One of them must end.",
+      "blurb": "A Mumbai police officer receives an anonymous call from a legendary gangster offering him a way to save the city, and twenty-five days to figure out the price.",
+      "moods": [
+        0.15,
+        0.6,
+        1.0,
+        0.45
+      ]
+    }
+  }
+}
