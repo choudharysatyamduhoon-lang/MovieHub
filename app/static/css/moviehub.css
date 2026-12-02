@@ -451,7 +451,7 @@ button { cursor: pointer; }
   gap: 12px;
 }
 
-.btn-play {
+.btn-cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -471,13 +471,13 @@ button { cursor: pointer; }
   transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), filter 0.22s;
 }
 
-.btn-play:hover {
+.btn-cta:hover {
   transform: translateY(-2px);
   filter: brightness(1.1);
   box-shadow: 0 18px 44px -12px rgba(139, 92, 246, 1);
 }
 
-.btn-play svg { width: 15px; height: 15px; }
+.btn-cta svg { width: 15px; height: 15px; }
 
 .btn-round {
   width: 48px;
@@ -816,6 +816,7 @@ button { cursor: pointer; }
 .card-hover-actions { display: flex; align-items: center; gap: 6px; }
 
 .mini-round {
+  position: relative;
   width: 28px;
   height: 28px;
   display: grid;
@@ -1751,7 +1752,7 @@ select.select option { background: #14121c; color: #f4f2f8; }
   }
   .rail-track { --card-w: 124px; }
   .genre-chip { padding: 8px 13px; font-size: 9.5px; }
-  .hero-actions .btn-play { padding: 0 20px; }
+  .hero-actions .btn-cta { padding: 0 20px; }
   .results-grid { grid-template-columns: repeat(2, 1fr); }
   .cluster-grid { grid-template-columns: 1fr; }
   .modal-similar { grid-template-columns: repeat(2, 1fr); }
@@ -2035,4 +2036,43 @@ select.select option { background: #14121c; color: #f4f2f8; }
   text-transform: none;
   color: var(--muted-2);
   white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   "Recommend from this" affordance
+   ========================================================================== */
+
+/* The + button confirms it was understood before the ML Lab takes over */
+.mini-round.spin,
+.btn-round.spin {
+  animation: rec-spin 0.55s var(--ease);
+  background: var(--accent);
+  border-color: var(--accent-2);
+}
+
+@keyframes rec-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  55% { transform: rotate(180deg) scale(1.18); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Cards hint that + seeds the model rather than saving it */
+.mini-round[data-recommend]:hover::after {
+  content: "recommend from this";
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(9, 8, 14, 0.96);
+  border: 1px solid var(--line-strong);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  color: #fff;
+  pointer-events: none;
+  z-index: 9;
 }

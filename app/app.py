@@ -279,6 +279,19 @@ def build_shelves(user: UserState, origin: str | None) -> list[dict]:
 # Routes — page
 # --------------------------------------------------------------------------- #
 
+def asset_version() -> str:
+    """Cache-bust key assets from their mtime, so a deploy is never masked by a
+    browser still holding an old app.js (which once hid a removed signal)."""
+    parts = []
+    for rel in ("static/js/app.js", "static/css/moviehub.css"):
+        path = os.path.join(app.root_path, rel)
+        try:
+            parts.append(str(int(os.path.getmtime(path))))
+        except OSError:
+            parts.append("0")
+    return "-".join(parts)
+
+
 @app.route("/")
 def index():
     uid, user = current_user()
@@ -290,6 +303,7 @@ def index():
             moods=MOOD_LABELS,
             weights=DEFAULT_WEIGHTS,
             cookie_uid=uid,
+            v=asset_version(),
         )
     )
     return attach_user_cookie(resp, uid)

@@ -132,7 +132,8 @@
         <div class="card-hover">
           ${item.reason ? `<div class="reason">${esc(item.reason)}</div>` : ""}
           <div class="card-hover-actions">
-            <button class="mini-round" data-act="more" aria-label="More like this" title="More like this">${icon.spark}</button>
+            <button class="mini-round" data-recommend="${esc(item.slug)}"
+                    aria-label="Recommend from this title" title="Recommend from this">${icon.plus}</button>
             <button class="mini-round" data-act="less" aria-label="Less like this" title="Less like this">${icon.thumbDown}</button>
             <button class="mini-round ${isLiked ? "on" : ""}" data-act="like" aria-label="Like">
               ${isLiked ? icon.heartFill : icon.heart}
@@ -248,9 +249,12 @@
               ${(s.why || []).slice(0, 2).map((w) => `<span class="why-chip">${esc(w)}</span>`).join("")}
             </div>
             <div class="hero-actions">
-              <button class="btn-play" data-hero-play="${esc(s.slug)}">${icon.spark}<span>Why this pick</span></button>
-              <button class="btn-round" data-hero-like="${esc(s.slug)}" aria-label="Add to My List">${icon.plus}</button>
-              <button class="btn-round" data-hero-info="${esc(s.slug)}" aria-label="More info">${icon.info}</button>
+              <button class="btn-cta" data-hero-recommend="${esc(s.slug)}">
+                ${icon.spark}<span>Recommend like this</span>
+              </button>
+              <button class="btn-round" data-recommend="${esc(s.slug)}"
+                      aria-label="Recommend from this title" title="Recommend from this title">${icon.plus}</button>
+              <button class="btn-round" data-hero-info="${esc(s.slug)}" aria-label="Why this pick">${icon.info}</button>
             </div>
           </div>
         </div>`
@@ -291,22 +295,21 @@
     $$("[data-hero-info]", hero).forEach((btn) =>
       btn.addEventListener("click", () => openDetail(btn.dataset.heroInfo))
     );
-    $$("[data-hero-play]", hero).forEach((btn) =>
-      btn.addEventListener("click", () => {
-        const slug = btn.dataset.heroPlay;
-        openDetail(slug, { focusExplain: true });
+    $$("[data-hero-recommend]", hero).forEach((btn) =>
+      btn.addEventListener("click", async () => {
+        const slug = btn.dataset.heroRecommend;
+        const title = findTitle(slug);
+        await track(slug, "like", "hero");
+        btn.classList.add("on");
+        btn.innerHTML = `${icon.check}<span>Recommending like “${esc(title)}”</span>`;
+        toast(`More like “${title}” — opening the ranked output`);
+        setView("lab");
+        await runLab();
+        refreshShelf("for-you");
       })
     );
-    $$("[data-hero-like]", hero).forEach((btn) =>
-      btn.addEventListener("click", async (e) => {
-        e.stopPropagation();
-        const slug = btn.dataset.heroLike;
-        const data = await track(slug, "like", "hero");
-        btn.classList.add("on");
-        btn.innerHTML = icon.check;
-        toast(`Saved “${findTitle(slug)}” to your taste profile`);
-        if (data) refreshShelf("for-you");
-      })
+    $$("[data-hero-info]", hero).forEach((btn) =>
+      btn.addEventListener("click", () => openDetail(btn.dataset.heroInfo, { focusExplain: true }))
     );
   }
 
@@ -412,8 +415,8 @@
             the rest of the ranking.
           </p>
           <div class="banner-actions">
-            <button class="btn-play" style="height:42px;padding:0 22px" data-view="lab">
-              ${icon.play}<span>Open in ML Lab</span>
+            <button class="btn-cta" style="height:42px;padding:0 22px" data-view="lab">
+              ${icon.spark}<span>Open in ML Lab</span>
             </button>
           </div>
         </div>
@@ -741,7 +744,11 @@
       grid.innerHTML = state.recs.map(resultCardHTML).join("");
 
       const chips = [];
-      if (data.seed) chips.push(`<span class="stat-pill accent">seed: <b>${esc(data.seed.name)}</b></span>`);
+      /* Title.to_dict() exposes `title`; older payloads used `name`. */
+      const seedName = data.seed && (data.seed.title || data.seed.name);
+      if (seedName) {
+        chips.push(`<span class="stat-pill accent">seed: <b>${esc(seedName)}</b></span>`);
+      }
       if (lab.genre) chips.push(`<span class="stat-pill">genre <b>${esc(lab.genre)}</b></span>`);
       if (lab.era) chips.push(`<span class="stat-pill">era <b>${esc(lab.era)}</b></span>`);
       if (lab.origin)
@@ -829,8 +836,8 @@
               </button>
             </div>
             <div style="margin-top:8px;display:flex;gap:8px">
-              <button class="btn-ghost" style="height:36px;flex:1" id="modalSave">
-                ${icon.plus.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Save to My List
+              <button class="btn-ghost" style="height:36px;flex:1" id="modalRecommend" title="Seed the recommender with this title">
+                ${icon.plus.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Recommend from this
               </button>
             </div>
           </div>
@@ -907,16 +914,13 @@
         $("#modalLess").innerHTML = `${icon.check.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Noted`;
         refreshShelf("for-you");
       });
-      $("#modalSave").addEventListener("click", async () => {
-        await track(m.slug, "add", "modal");
-        toast(`Saved “${m.title}” to My List`);
-        $("#modalSave").innerHTML = `${icon.check.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px"')} Saved`;
-        $("#modalSave").classList.add("on");
-        refreshShelf("for-you");
+      $("#modalRecommend").addEventListener("click", () => {
+        closeDetail();
+        recommendFrom(m.slug, "modal");
       });
       $$("[data-slug]", modal).forEach((el) =>
         el.addEventListener("click", (e) => {
-          if (e.target.closest("#modalMore") || e.target.closest("#modalLess") || e.target.closest("#modalSave")) return;
+          if (e.target.closest("#modalMore") || e.target.closest("#modalLess") || e.target.closest("#modalRecommend")) return;
           openDetail(el.dataset.slug);
         })
       );
@@ -1167,6 +1171,28 @@
       .join("");
   }
 
+  /* --------------------------------------------------------- recommend-from
+     The "+" affordance means "recommend from this title": it teaches the
+     engine that this film is a good seed, then opens the ranked output so the
+     user sees the consequence immediately. It is NOT a save-to-list button. */
+  async function recommendFrom(slug, origin) {
+    const title = findTitle(slug);
+    if (!title) return;
+
+    // Seed the lab state BEFORE switching views: setView("lab") already kicks
+    // off a runLab(), and a stale seed there would race the seeded one.
+    state.lab.seed = slug;
+    const sel = $("#seedSelect");
+    if (sel) sel.value = slug;
+    const seedVal = $("#seedVal");
+    if (seedVal) seedVal.textContent = title;
+
+    await track(slug, "like", origin || "recommend-seed");
+    toast(`Recommending from “${title}” — taste vector updated`);
+    setView("lab"); // seeds are already set, so its runLab() is the seeded run
+    refreshShelf("for-you");
+  }
+
   /* ------------------------------------------------------------- wiring */
   function wireCardDelegation() {
     document.addEventListener("click", async (e) => {
@@ -1174,6 +1200,18 @@
       if (viewBtn && !e.target.closest(".card")) {
         e.preventDefault();
         setView(viewBtn.dataset.view);
+        return;
+      }
+
+      /* "+" on a hero slide or a card means "recommend from this title" */
+      const recBtn = e.target.closest("[data-recommend]");
+      if (recBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const slug = recBtn.dataset.recommend;
+        if (!slug) return;
+        recBtn.classList.add("spin");
+        await recommendFrom(slug, recBtn.closest(".hero") ? "hero" : "card");
         return;
       }
 
@@ -1204,9 +1242,10 @@
           return;
         }
         if (act === "add") {
+          // Kept for the ML Lab's explicit save action; "+" no longer uses it.
           await track(slug, "add", card?.dataset.surface);
           actBtn.innerHTML = icon.check;
-          toast(`Added “${findTitle(slug)}” to My List`);
+          toast(`Saved “${findTitle(slug)}” to your taste history`);
           return;
         }
         if (act === "like") {

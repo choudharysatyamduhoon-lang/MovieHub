@@ -44,11 +44,15 @@ Then open <http://localhost:5000>.
 
 | Action in the UI | Signal sent | Effect |
 | --- | --- | --- |
-| **More like this** (spark, on every card + modal) | `like` | +1.0 to genre/mood weights, adds to `liked` |
+| **+ / Recommend from this** (hero, every card, modal) | `like` | +1.0 to genre/mood weights, then seeds the ML Lab with that title and shows the ranked output |
+| **Recommend like this** (hero CTA) | `like` | same, straight from the featured title |
 | **Less like this** (thumb-down) | `skip` | −0.55, adds to `disliked` |
 | **Like** (heart) | `like` / `unlike` | explicit preference toggle |
-| **Save to My List** | `add` | +0.6, enters the taste history |
-| **Why this pick** (hero + card info) | `view` | opens the explanation, no weight change |
+| **Why this pick** (hero info + card info) | `view` | scrolls to the explanation, no weight change |
+
+The **+** button is a *recommender* control, not a bookmark: pressing it tells the engine
+"use this as a seed", then takes you to the ML Lab so you can see the consequence. There is no
+Save button and no My List side-effect.
 
 Passive signals (`view`, `hover`) only adjust recency and engagement counts. Everything posts to
 `/api/interact` and re-ranks *My List* and *For You* immediately.
