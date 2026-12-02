@@ -39,6 +39,10 @@ Then open <http://localhost:5000>.
 Interactions (view, hover, like, unlike, add, play, skip) post to `/api/interact` and move the
 affinity weights immediately, so "My List" and *For You* re-rank as you browse.
 
+### The ML Lab
+
+![The ML Lab](docs/screenshot-lab.jpg)
+
 ### The machine learning
 
 Everything lives in `src/moviehub_ml.py`.
