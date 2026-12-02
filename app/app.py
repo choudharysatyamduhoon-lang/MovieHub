@@ -92,7 +92,7 @@ def hero_slides() -> list[dict]:
                     else f"/static/backdrops/{slug}.webp"
                 ),
                 "poster": f"/static/posters/{slug}.webp",
-                "match": round(min(99, 58 + title.rating * 4.6)),
+                "match": round(min(99, 74 + title.rating * 3.1)),
             }
         )
     return slides
