@@ -11,11 +11,12 @@ def preprocess_data(input_path, output_path):
     if df.empty:
         raise ValueError("Dataset is empty or invalid")
 
-    # Remove duplicate movie titles
+    # Remove duplicate movie titles and reset index so positions stay aligned
     df.drop_duplicates(subset="title", inplace=True)
+    df.reset_index(drop=True, inplace=True)
 
     # Clean genres
-    df["genres"] = df["genres"].str.replace("|", " ", regex=False)
+    df["genres"] = df["genres"].fillna("").astype(str).str.replace("|", " ", regex=False)
 
     df.to_csv(output_path, index=False)
     return df

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Movie Recommendation System</title>
 
     <!-- Google Font -->
@@ -21,64 +22,205 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 24px 16px;
             color: #fff;
         }
 
         .container {
-            width: 80%;
-            height: 90%;
-            max-width: 700px;
+            width: 100%;
+            max-width: 760px;
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(12px);
             border-radius: 16px;
-            padding: 20px;
+            padding: 28px 24px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
             text-align: center;
-            animation: fadeIn 1s ease;
+            animation: fadeIn 0.6s ease;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         h1 {
-            font-size: 2.5rem;
-            margin-bottom: 8px;
+            font-size: 2.3rem;
+            margin-bottom: 6px;
             background: linear-gradient(90deg, #ff6a00, #ee0979);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        p {
+        .subtitle {
             opacity: 0.85;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
         }
 
         form {
-            margin-bottom: 30px;
+            margin-bottom: 26px;
         }
 
-        select {
+        .search-wrapper {
+            position: relative;
             width: 100%;
-            padding: 14px;
-            border-radius: 10px;
-            border: none;
+        }
+
+        .search-input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            font-size: 16px;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        #movie-search {
+            width: 100%;
+            padding: 14px 42px 14px 42px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
             outline: none;
             font-size: 16px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        #movie-search::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #movie-search:focus {
+            border-color: #ff6a00;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+            line-height: 1;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .clear-btn:hover {
             background: rgba(255, 255, 255, 0.15);
             color: #fff;
+        }
+
+        .clear-btn.visible {
+            display: flex;
+        }
+
+        .suggestions-list {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            max-height: 280px;
+            overflow-y: auto;
+            background: #172a34;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+            z-index: 100;
+            text-align: left;
+            display: none;
+        }
+
+        .suggestions-list.open {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 11px 14px;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 14px;
+            transition: background 0.15s ease;
         }
 
-        select option {
-            background: #1c1c1c;
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover,
+        .suggestion-item.active {
+            background: rgba(255, 106, 0, 0.25);
+        }
+
+        .suggestion-title mark {
+            background: rgba(255, 106, 0, 0.45);
             color: #fff;
+            border-radius: 3px;
+            padding: 0 2px;
         }
 
-        button {
-            margin-top: 20px;
-            padding: 14px 40px;
+        .suggestion-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .suggestion-genre {
+            font-size: 12px;
+            opacity: 0.7;
+            white-space: nowrap;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .badge-local {
+            background: rgba(46, 204, 113, 0.2);
+            color: #9ff3c0;
+            border: 1px solid rgba(46, 204, 113, 0.4);
+        }
+
+        .badge-online {
+            background: rgba(255, 106, 0, 0.22);
+            color: #ffd0b0;
+            border: 1px solid rgba(255, 106, 0, 0.5);
+        }
+
+        .suggestion-empty {
+            padding: 12px 14px;
+            font-size: 14px;
+            opacity: 0.75;
+            text-align: center;
+        }
+
+        .submit-btn {
+            margin-top: 18px;
+            padding: 13px 38px;
             font-size: 16px;
             font-weight: 600;
             border: none;
@@ -86,45 +228,142 @@
             cursor: pointer;
             color: #fff;
             background: linear-gradient(90deg, #ff512f, #dd2476);
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             box-shadow: 0 10px 25px rgba(255, 81, 47, 0.4);
         }
 
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(255, 81, 47, 0.6);
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(255, 81, 47, 0.6);
         }
 
-        h2 {
+        .error-msg {
+            background: rgba(238, 9, 121, 0.2);
+            border: 1px solid rgba(238, 9, 121, 0.55);
+            color: #ffd7e6;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .online-card {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .online-poster {
+            width: 96px;
+            height: 142px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .online-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .online-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .online-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .genre-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .genre-pill {
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .online-cast {
+            font-size: 12px;
+            opacity: 0.78;
+            margin-bottom: 6px;
+        }
+
+        .online-overview {
+            font-size: 13px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .selected-caption {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 6px;
+        }
+
+        .section-heading {
+            margin-top: 18px;
             margin-bottom: 10px;
             font-weight: 600;
+            font-size: 1.2rem;
         }
 
-        ul {
+        .rec-list {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
         }
 
-        li {
+        .rec-list li a {
+            display: block;
+            text-decoration: none;
+            color: #fff;
             background: rgba(255, 255, 255, 0.12);
-            padding: 15px;
+            padding: 14px;
             border-radius: 12px;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
 
-        li:hover {
-            transform: scale(1.05);
-            background: rgba(255, 255, 255, 0.18);
+        .rec-list li a:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.2);
         }
 
         .footer {
-            margin-top: 20px;
+            margin-top: 24px;
             font-size: 13px;
             opacity: 0.6;
+        }
+
+        @media (max-width: 560px) {
+            .online-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .online-header, .genre-pills {
+                justify-content: center;
+            }
         }
     </style>
 </head>
@@ -132,34 +371,331 @@
 
     <div class="container">
         <h1>🎬 Movie Recommender</h1>
-        <p>Unsupervised Learning Based Recommendation System</p>
+        <p class="subtitle">Search Any Movie — Local Dataset &amp; Online Catalog</p>
 
-        <form method="POST">
-            <select name="movie" required>
-                <option value="">🎥 Select a Movie</option>
-                {% for movie in movies %}
-                    <option value="{{ movie }}" {% if movie == selected_movie %}selected{% endif %}>
-                        {{ movie }}
-                    </option>
-                {% endfor %}
-            </select>
+        <form id="recommend-form" method="POST" action="/">
+            <input type="hidden" id="movie-source" name="source" value="">
+            <input type="hidden" id="movie-imdb-id" name="imdb_id" value="">
+            <input type="hidden" id="movie-tmdb-id" name="tmdb_id" value="">
 
-            <button type="submit">Recommend Movies</button>
+            <div class="search-wrapper">
+                <div class="search-input-box">
+                    <span class="search-icon">🔍</span>
+                    <input
+                        type="text"
+                        id="movie-search"
+                        name="movie"
+                        value="{{ search_query or '' }}"
+                        placeholder="Search any movie (e.g. Inception, Interstellar, 3 Idiots)..."
+                        autocomplete="off"
+                        aria-autocomplete="list"
+                        aria-controls="suggestions-list"
+                        required
+                    >
+                    <button
+                        type="button"
+                        id="clear-search"
+                        class="clear-btn {% if search_query %}visible{% endif %}"
+                        aria-label="Clear search"
+                    >&times;</button>
+                </div>
+                <div id="suggestions-list" class="suggestions-list" role="listbox"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">Recommend Movies</button>
         </form>
 
+        {% if error_message %}
+            <div class="error-msg">{{ error_message }}</div>
+        {% endif %}
+
+        {% if online_movie %}
+            <div class="online-card">
+                {% if online_movie.poster %}
+                    <img
+                        src="{{ online_movie.poster }}"
+                        alt="{{ online_movie.title }}"
+                        class="online-poster"
+                        onerror="this.style.display='none'"
+                    >
+                {% endif %}
+                <div class="online-info">
+                    <div class="online-header">
+                        <h2>{{ online_movie.title }}</h2>
+                        <span class="badge badge-online">🌐 {{ online_movie.source_label }}</span>
+                    </div>
+                    {% if online_movie.genres %}
+                        <div class="genre-pills">
+                            {% for g in online_movie.genres %}
+                                <span class="genre-pill">{{ g }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if online_movie.cast %}
+                        <p class="online-cast"><strong>Cast:</strong> {{ online_movie.cast }}</p>
+                    {% endif %}
+                    {% if online_movie.overview %}
+                        <p class="online-overview">{{ online_movie.overview }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+
         {% if recommendations %}
-            <h2>Recommended For You</h2>
-            <ul>
+            {% if not online_movie and selected_movie %}
+                <p class="selected-caption">Showing top matches for <strong>{{ selected_movie }}</strong></p>
+            {% endif %}
+            <h2 class="section-heading">
+                {% if online_movie %}Similar Movies From Dataset{% else %}Recommended For You{% endif %}
+            </h2>
+            <ul class="rec-list">
                 {% for movie in recommendations %}
-                    <li>🎞 {{ movie }}</li>
+                    <li><a href="/?movie={{ movie | urlencode }}">🎞 {{ movie }}</a></li>
+                {% endfor %}
+            </ul>
+        {% elif online_movie %}
+            <p class="selected-caption">No matching genres found in the local dataset for this movie.</p>
+        {% endif %}
+
+        {% if online_recommendations %}
+            <h2 class="section-heading">More Similar Movies Online</h2>
+            <ul class="rec-list">
+                {% for movie in online_recommendations %}
+                    <li><a href="/?movie={{ movie | urlencode }}&amp;source=online">🌐 {{ movie }}</a></li>
                 {% endfor %}
             </ul>
         {% endif %}
 
         <div class="footer">
-            Powered by Machine Learning • Rohit Kumar and Niraj Kumar
+            Powered by Machine Learning • Satyam Kumar and Shivam goyal
         </div>
     </div>
 
+    <script>
+        (function () {
+            const form = document.getElementById("recommend-form");
+            const input = document.getElementById("movie-search");
+            const sourceInput = document.getElementById("movie-source");
+            const imdbInput = document.getElementById("movie-imdb-id");
+            const tmdbInput = document.getElementById("movie-tmdb-id");
+            const clearBtn = document.getElementById("clear-search");
+            const listEl = document.getElementById("suggestions-list");
+
+            let items = [];
+            let activeIndex = -1;
+            let debounceTimer = null;
+            let currentController = null;
+
+            function updateClearButton() {
+                if (input.value.length > 0) {
+                    clearBtn.classList.add("visible");
+                } else {
+                    clearBtn.classList.remove("visible");
+                }
+            }
+
+            function resetHiddenSelection() {
+                sourceInput.value = "";
+                imdbInput.value = "";
+                tmdbInput.value = "";
+            }
+
+            function closeList() {
+                listEl.classList.remove("open");
+                activeIndex = -1;
+            }
+
+            function highlightMatch(title, query) {
+                const span = document.createElement("span");
+                span.className = "suggestion-title";
+
+                const q = query.trim();
+                if (!q) {
+                    span.textContent = title;
+                    return span;
+                }
+
+                const idx = title.toLowerCase().indexOf(q.toLowerCase());
+                if (idx === -1) {
+                    span.textContent = title;
+                    return span;
+                }
+
+                if (idx > 0) {
+                    span.appendChild(document.createTextNode(title.slice(0, idx)));
+                }
+                const mark = document.createElement("mark");
+                mark.textContent = title.slice(idx, idx + q.length);
+                span.appendChild(mark);
+                if (idx + q.length < title.length) {
+                    span.appendChild(document.createTextNode(title.slice(idx + q.length)));
+                }
+                return span;
+            }
+
+            function selectSuggestion(movie) {
+                input.value = movie.title;
+                sourceInput.value = movie.source || "";
+                imdbInput.value = movie.imdb_id || "";
+                tmdbInput.value = movie.tmdb_id ? String(movie.tmdb_id) : "";
+                updateClearButton();
+                closeList();
+                form.submit();
+            }
+
+            function renderMessage(text) {
+                listEl.innerHTML = "";
+                const msg = document.createElement("div");
+                msg.className = "suggestion-empty";
+                msg.textContent = text;
+                listEl.appendChild(msg);
+                listEl.classList.add("open");
+            }
+
+            function renderSuggestions(results, query) {
+                items = results;
+                activeIndex = -1;
+                listEl.innerHTML = "";
+
+                if (!results.length) {
+                    renderMessage("Press Recommend to search online for this movie");
+                    return;
+                }
+
+                results.forEach((movie, index) => {
+                    const row = document.createElement("div");
+                    row.className = "suggestion-item";
+                    row.setAttribute("role", "option");
+                    row.dataset.index = String(index);
+
+                    row.appendChild(highlightMatch(movie.title, query));
+
+                    const meta = document.createElement("div");
+                    meta.className = "suggestion-meta";
+
+                    const genre = document.createElement("span");
+                    genre.className = "suggestion-genre";
+                    genre.textContent = movie.source === "online"
+                        ? (movie.cast || movie.genres || "")
+                        : (movie.genres || "").split(/\s+/).filter(Boolean).join(" • ");
+                    if (genre.textContent.length > 26) {
+                        genre.textContent = genre.textContent.slice(0, 24) + "...";
+                    }
+                    meta.appendChild(genre);
+
+                    const badge = document.createElement("span");
+                    badge.className = movie.source === "online" ? "badge badge-online" : "badge badge-local";
+                    badge.textContent = movie.source === "online" ? "🌐 Online" : "Dataset";
+                    meta.appendChild(badge);
+
+                    row.appendChild(meta);
+
+                    row.addEventListener("mousedown", function (e) {
+                        e.preventDefault();
+                        selectSuggestion(movie);
+                    });
+
+                    listEl.appendChild(row);
+                });
+
+                listEl.classList.add("open");
+            }
+
+            function setActive(newIndex) {
+                const optionEls = listEl.querySelectorAll(".suggestion-item");
+                if (!optionEls.length) return;
+
+                if (activeIndex >= 0 && optionEls[activeIndex]) {
+                    optionEls[activeIndex].classList.remove("active");
+                }
+
+                if (newIndex < 0) {
+                    activeIndex = optionEls.length - 1;
+                } else if (newIndex >= optionEls.length) {
+                    activeIndex = 0;
+                } else {
+                    activeIndex = newIndex;
+                }
+
+                optionEls[activeIndex].classList.add("active");
+                optionEls[activeIndex].scrollIntoView({ block: "nearest" });
+            }
+
+            async function fetchSuggestions(query) {
+                if (currentController) {
+                    currentController.abort();
+                }
+                currentController = new AbortController();
+
+                if (query.trim().length >= 2) {
+                    renderMessage("Searching dataset & online...");
+                }
+
+                try {
+                    const resp = await fetch("/search?q=" + encodeURIComponent(query), {
+                        signal: currentController.signal,
+                    });
+                    if (!resp.ok) return;
+                    const data = await resp.json();
+                    renderSuggestions(data, query);
+                } catch (err) {
+                    if (err.name !== "AbortError") {
+                        closeList();
+                    }
+                }
+            }
+
+            input.addEventListener("input", function () {
+                resetHiddenSelection();
+                updateClearButton();
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    fetchSuggestions(input.value);
+                }, 180);
+            });
+
+            input.addEventListener("focus", function () {
+                fetchSuggestions(input.value);
+            });
+
+            input.addEventListener("keydown", function (e) {
+                if (!listEl.classList.contains("open")) {
+                    if (e.key === "ArrowDown") {
+                        fetchSuggestions(input.value);
+                    }
+                    return;
+                }
+
+                if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    setActive(activeIndex + 1);
+                } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    setActive(activeIndex - 1);
+                } else if (e.key === "Enter" && activeIndex >= 0 && items[activeIndex]) {
+                    e.preventDefault();
+                    selectSuggestion(items[activeIndex]);
+                } else if (e.key === "Escape") {
+                    closeList();
+                }
+            });
+
+            clearBtn.addEventListener("click", function () {
+                input.value = "";
+                resetHiddenSelection();
+                updateClearButton();
+                input.focus();
+                fetchSuggestions("");
+            });
+
+            document.addEventListener("click", function (e) {
+                if (!form.contains(e.target)) {
+                    closeList();
+                }
+            });
+
+            updateClearButton();
+        })();
+    </script>
 </body>
 </html>
